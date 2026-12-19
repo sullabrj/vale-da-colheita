@@ -1,0 +1,8 @@
+name = "valedacolheita"
+pages_build_output_dir = "."
+compatibility_date = "2024-09-23"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vale-metricas"
+database_id = "24106da8-c03e-4062-b62f-5a8c7446a910"

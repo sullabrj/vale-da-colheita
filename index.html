@@ -21,6 +21,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4115ab19361d4540bda56ad250bfb5ae"}'></script>
 
 <meta name="claude:search" content="Jogo idle de fazenda: plante, colha e negocie a produção num mercado vivo, com cotações diárias, gráficos de preço, compradores com personalidade, pechincha, encomendas e eventos como seca e festa junina. A colheita precisa chegar ao comprador: escolha entre frete alugado e frota própria de picapes, caminhões e carretas, com diesel, pedágio, garagem e revisão. Melhore trator, colheitadeira e pivô, abra regiões num mapa grande conforme o nível e dispute a Liga do Vale com fazendeiros personagens. Tem metas diárias, medalhas e loja de diamantes.">
 
@@ -7762,7 +7763,7 @@ let _ult=null;
 function textoShare(){ const L=liga(); return `Minha fazenda ${nome()} no Vale da Colheita: nível ${S.lvl}${L?`, ${L.pos}º na liga (divisão ${L.div})`:''}. Venha jogar comigo! Código ${SOC().convite||''}` }
 function premioShare(){ const s=SOC(), d=today(); if(s.shareDia===d) return; s.shareDia=d; S.gems+=2; say('Você mostrou a sua fazenda: +2 diamantes (1 vez por dia).'); PC4.toast('Obrigado por mostrar a fazenda: <b>+2 diamantes</b>', {som:'diamante'}); salva() }
 function baixa(){ if(!_ult) return; const a=document.createElement('a'); a.href=_ult.url; a.download=`fazenda_${nome().replace(/[^\wÀ-ú]+/g,'_')}.png`; document.body.appendChild(a); a.click(); a.remove() }
-async function compartilha(){ if(!_ult) return; const txt=textoShare();
+async function compartilha(){ if(!_ult) return; const txt=textoShare(); try{ window.valeMet?.compart() }catch(e){}
   try{ if(navigator.share && navigator.canShare){ const blob=await new Promise(r=>_ult.cv.toBlob(r,'image/png')); const f=new File([blob], 'minha_fazenda.png', {type:'image/png'});
       if(navigator.canShare({files:[f]})){ await navigator.share({files:[f], text:txt, title:'Minha fazenda'}); premioShare(); return } } }catch(e){ if(e && e.name==='AbortError') return }
   baixa(); window.open('https://wa.me/?text='+encodeURIComponent(txt), '_blank', 'noopener'); premioShare() }
@@ -8639,6 +8640,28 @@ window.pc4Estudos = ESTR;
 /* conquistas: se o sistema de conquistas oferecer um jeito de registrar contadores extras, registra os da Escola */
 setTimeout(() => { try{ const q=window.pc4Conq; const f=q && (q.registraExtra || q.extra || q.registrar); if(typeof f==='function') f.call(q, 'estudos', () => ESTR.contadores()) }catch(e){ console.error('estudos conquistas', e) } }, 0);
 window.pcApi = Object.assign(window.pcApi||{}, {estudos:ESTR, step});   /* step com o relógio da Escola (o robô usa pcApi.step) */
+
+// 81 · Contador próprio de quem joga (só no site; sem cookie, sem dado pessoal).
+// Manda para /api/m (Cloudflare Pages Function + D1): um id aleatório do aparelho, o id da sessão, o nível,
+// os segundos jogados com a aba visível e se compartilhou. Não roda no robô (PC_SEM_TELA), nos testes nem em file://.
+(function(){
+  if (window.PC_SEM_TELA || window.VALE_SEM_METRICA || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
+  const URL_M = '/api/m', rnd = n => { let s=''; const a=crypto.getRandomValues(new Uint8Array(n)); for (const b of a) s += 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]; return s };
+  let j = null, o = null;
+  try { j = localStorage.getItem('vale-met-j'); if (!/^[a-z0-9]{16}$/.test(j||'')) { j = rnd(16); localStorage.setItem('vale-met-j', j) }
+        o = localStorage.getItem('vale-met-o'); if (o === null) { o = (new URLSearchParams(location.search).get('utm_source') || '').slice(0, 40); localStorage.setItem('vale-met-o', o) } } catch(e) { j = j || rnd(16) }
+  const s = rnd(16); let seg = 0, comp = 0, visto = Date.now(), ultimoEnvio = 0;
+  const nivel = () => { try { return S.lvl || 1 } catch(e) { return 0 } };
+  const conta = () => { const t = Date.now(); if (document.visibilityState === 'visible') seg += Math.min(t - visto, 70e3) / 1000; visto = t };
+  function envia(t, beacon){ conta(); const corpo = JSON.stringify({t, j, s, n: nivel(), seg: Math.round(seg), c: comp, o, tela: 'pc'}); ultimoEnvio = Date.now();
+    try { if (beacon && navigator.sendBeacon) { navigator.sendBeacon(URL_M, new Blob([corpo], {type:'application/json'})); return }
+          fetch(URL_M, {method:'POST', body: corpo, headers:{'content-type':'application/json'}, keepalive:true}).catch(()=>{}) } catch(e) {} }
+  setTimeout(() => envia('ini'), 3000);
+  setInterval(() => { conta(); if (document.visibilityState === 'visible' && Date.now() - ultimoEnvio >= 120e3) envia('pulso') }, 15e3);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envia('fim', true); else visto = Date.now() });
+  window.addEventListener('pagehide', () => envia('fim', true));
+  window.valeMet = { compart(){ comp++; envia('pulso') } };
+})();
 
 }
 </script>
