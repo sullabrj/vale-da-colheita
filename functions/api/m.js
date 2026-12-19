@@ -6,14 +6,16 @@ const diaBR = ms => new Date(ms - 3 * 3600e3).toISOString().slice(0, 10);
 const int = (v, max) => { v = Math.floor(Number(v) || 0); return v < 0 ? 0 : v > max ? max : v };
 export async function onRequestPost({ request, env }) {
   try {
+    if (Number(request.headers.get('content-length') || 0) > 600) return new Response('grande', { status: 413 });
     const txt = await request.text(); if (txt.length > 600) return new Response('grande', { status: 413 });
     const b = JSON.parse(txt), agora = Date.now(), dia = diaBR(agora);
     if (!ID.test(b.j || '') || !ID.test(b.s || '')) return new Response('id', { status: 400 });
-    const n = int(b.n, 999), seg = int(b.seg, 8 * 3600), c = int(b.c, 50);
+    const n = int(b.n, 150), seg = int(b.seg, 4 * 3600), c = int(b.c, 50);
     const o = String(b.o || '').replace(/[^\w.-]/g, '').slice(0, 40) || null, tela = b.tela === 'cel' ? 'cel' : 'pc';
     const db = env.DB;
     await db.batch([
       db.prepare('INSERT OR IGNORE INTO jogadores (id, primeiro_dia, origem, criado) VALUES (?1, ?2, ?3, ?4)').bind(b.j, dia, o, agora),
+      db.prepare('UPDATE jogadores SET origem = ?2 WHERE id = ?1 AND (origem IS NULL OR origem = \'\') AND ?2 IS NOT NULL').bind(b.j, o),
       db.prepare(`INSERT INTO sessoes (id, jogador, dia, inicio, segundos, nivel_ini, nivel_fim, compart, tela, atualizado)
                   VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6, ?7, ?8, ?4)
                   ON CONFLICT(id) DO UPDATE SET segundos = MAX(segundos, excluded.segundos), nivel_fim = MAX(nivel_fim, excluded.nivel_fim),

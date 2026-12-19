@@ -13,7 +13,7 @@ export async function onRequestGet({ env }) {
          AND s.dia = date(j.primeiro_dia, '+1 day') WHERE j.primeiro_dia >= ?1 GROUP BY j.primeiro_dia`, desde),
     q(`SELECT j.primeiro_dia dia, COUNT(DISTINCT s.jogador) voltaram FROM jogadores j JOIN sessoes s ON s.jogador=j.id
          AND s.dia = date(j.primeiro_dia, '+7 day') WHERE j.primeiro_dia >= ?1 GROUP BY j.primeiro_dia`, desde),
-    q(`SELECT nivel, COUNT(*) jogadores FROM (SELECT jogador, MAX(nivel_fim) nivel FROM sessoes GROUP BY jogador) GROUP BY nivel ORDER BY nivel`),
+    q(`SELECT nivel, COUNT(*) jogadores FROM (SELECT jogador, MAX(nivel_fim) nivel FROM sessoes WHERE dia >= ?1 GROUP BY jogador) GROUP BY nivel ORDER BY nivel`, desde),
     q(`SELECT COALESCE(origem,'(direto)') origem, COUNT(*) jogadores FROM jogadores WHERE primeiro_dia >= ?1 GROUP BY origem ORDER BY 2 DESC LIMIT 10`, desde)
   ]);
   const ix = (a, k) => Object.fromEntries(a.map(r => [r.dia, r[k]]));
@@ -22,5 +22,5 @@ export async function onRequestGet({ env }) {
   for (const d in N) if (!dias.find(r => r.dia === d)) dias.push({ dia: d, novos: N[d], d1_voltaram: V1[d] || 0, d7_voltaram: V7[d] || 0 });
   dias.sort((a, b) => a.dia < b.dia ? 1 : -1);
   return new Response(JSON.stringify({ gerado: new Date().toISOString(), hoje: ate, dias, niveis, origens }), {
-    headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
+    headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=60' } });
 }

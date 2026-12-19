@@ -8646,14 +8646,18 @@ window.pcApi = Object.assign(window.pcApi||{}, {estudos:ESTR, step});   /* step 
 // os segundos jogados com a aba visível e se compartilhou. Não roda no robô (PC_SEM_TELA), nos testes nem em file://.
 (function(){
   if (window.PC_SEM_TELA || window.VALE_SEM_METRICA || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
+  try { const q=new URLSearchParams(location.search); if (q.has('naoconta')) localStorage.setItem('vale-met-off','1'); if (q.has('conta')) localStorage.removeItem('vale-met-off'); if (localStorage.getItem('vale-met-off')) return } catch(e) {}
   const URL_M = '/api/m', rnd = n => { let s=''; const a=crypto.getRandomValues(new Uint8Array(n)); for (const b of a) s += 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]; return s };
   let j = null, o = null;
-  try { j = localStorage.getItem('vale-met-j'); if (!/^[a-z0-9]{16}$/.test(j||'')) { j = rnd(16); localStorage.setItem('vale-met-j', j) }
-        o = localStorage.getItem('vale-met-o'); if (o === null) { o = (new URLSearchParams(location.search).get('utm_source') || '').slice(0, 40); localStorage.setItem('vale-met-o', o) } } catch(e) { j = j || rnd(16) }
-  const s = rnd(16); let seg = 0, comp = 0, visto = Date.now(), ultimoEnvio = 0;
+  try { j = localStorage.getItem('vale-met-j'); if (!/^[a-z0-9]{16}$/.test(j||'')) { j = rnd(16); localStorage.setItem('vale-met-j', j); if (localStorage.getItem('vale-met-j') !== j) return }
+        const u = (new URLSearchParams(location.search).get('utm_source') || '').slice(0, 40); o = localStorage.getItem('vale-met-o') || '';
+        if (!o && u) { o = u; localStorage.setItem('vale-met-o', o) } } catch(e) { return }   // sem armazenamento: não conta (cada recarga viraria jogador novo)
+  const diaBR = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  let s = rnd(16), diaSes = diaBR(), seg = 0, comp = 0, visto = Date.now(), ultimoEnvio = 0;
   const nivel = () => { try { return S.lvl || 1 } catch(e) { return 0 } };
   const conta = () => { const t = Date.now(); if (document.visibilityState === 'visible') seg += Math.min(t - visto, 70e3) / 1000; visto = t };
-  function envia(t, beacon){ conta(); const corpo = JSON.stringify({t, j, s, n: nivel(), seg: Math.round(seg), c: comp, o, tela: 'pc'}); ultimoEnvio = Date.now();
+  function envia(t, beacon){ conta(); if (diaBR() !== diaSes) { diaSes = diaBR(); s = rnd(16); seg = 0; comp = 0 }   /* virou o dia: sessão nova */
+    const corpo = JSON.stringify({t, j, s, n: nivel(), seg: Math.round(seg), c: comp, o, tela: 'pc'}); ultimoEnvio = Date.now();
     try { if (beacon && navigator.sendBeacon) { navigator.sendBeacon(URL_M, new Blob([corpo], {type:'application/json'})); return }
           fetch(URL_M, {method:'POST', body: corpo, headers:{'content-type':'application/json'}, keepalive:true}).catch(()=>{}) } catch(e) {} }
   setTimeout(() => envia('ini'), 3000);
