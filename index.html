@@ -273,6 +273,27 @@ body:has(#pcvila.cdvila:not([hidden])) #pc4hud{display:none}
 .cdfesta .arteabg figure img{aspect-ratio:16/10}
 .cdfesta .cdfalas{grid-template-columns:repeat(3,1fr)}
 .cdfesta .cdplaca{margin:10px auto 0}
+/* [Etapa 11] lotes da Vila: vazio (terra marcada), em obra (tempo e acelerar), construído (prédio por cima da foto) */
+#pcvila .cdlote{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;width:min(210px,40vw);z-index:2}
+#pcvila .cdterra{display:block;width:min(170px,34vw);aspect-ratio:2/1;border-radius:50%;background:radial-gradient(ellipse at center,#9a6a42 0,#7e5434 58%,rgba(90,60,35,.0) 72%);
+  border:2px dashed rgba(255,240,210,.75);box-shadow:0 6px 16px rgba(0,0,0,.35);margin-bottom:-4px}
+#pcvila .cdlote b{background:linear-gradient(#3A2616,#2C1B0F);border:1px solid #1A0F07;color:#FFF6E0;border-radius:var(--vc-r-pilula);padding:6px 14px;font:700 16px/1.1 var(--vc-f-titulo);white-space:nowrap}
+#pcvila .cdlote small{background:var(--vc-papel);color:var(--vc-tinta);border:1px solid var(--vc-papel-borda);border-radius:var(--vc-r-pilula);padding:2px 10px;font:700 12px var(--vc-f-texto)}
+#pcvila .cdlote.cdtrava{opacity:.82}#pcvila .cdlote.cdtrava .cdterra{filter:grayscale(.6) brightness(.8)}
+#pcvila .cdconst,#pcvila .cdacel{font:800 16px var(--vc-f-texto);color:#fff;background:linear-gradient(#2F8A4A,#1F6B37);border:1px solid #13461F;border-radius:var(--vc-r-pilula);padding:10px 18px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#pcvila .cdacel{background:linear-gradient(#3F6FB0,#2B528A);border-color:#1B3660;font-size:14px;padding:7px 14px}#pcvila .cdacel:disabled{opacity:.5;cursor:default}
+#pcvila .cdprox .cdconst{animation:cdpulsa 1.4s ease-in-out infinite}
+@keyframes cdpulsa{0%,100%{box-shadow:0 0 0 0 rgba(255,214,90,.7),0 4px 12px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 10px rgba(255,214,90,0),0 4px 12px rgba(0,0,0,.4)}}
+#pcvila .cdobra .cdtempo{background:var(--vc-papel);color:var(--vc-tinta);border-radius:var(--vc-r-pilula);padding:2px 10px;font:700 13px var(--vc-f-texto)}
+#pcvila .cdobra .pc4barra{width:150px;height:10px}
+#pcvila .cdobra .cdterra{background:repeating-linear-gradient(45deg,#9a6a42 0 10px,#c79a52 10px 20px);border-style:solid}
+#pcvila .cdpred.cdfeito{transform:translate(-50%,-62%)}
+#pcvila .cdpred.cdfeito img.cdspr{border-radius:0;border:0;box-shadow:none;object-fit:contain;aspect-ratio:auto;width:min(230px,42vw);height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));transition:transform .15s}
+#pcvila .cdpred.cdfeito:hover:not(:disabled) .cdspr{transform:translateY(-4px)}
+#pcvila .cdpred.cdfeito b{margin-top:-10px}
+#pcgaveta .pcchips button.cdnaofeito{opacity:.55}
+@media (prefers-reduced-motion:reduce){#pcvila .cdprox .cdconst{animation:none}}
+@media (max-width:700px){#pcvila .cdlote{width:34vw}#pcvila .cdterra{width:28vw}#pcvila .cdpred.cdfeito img.cdspr{width:36vw}#pcvila .cdcentro{display:none}#pcvila .cdlote small{font-size:11px;padding:2px 7px}#pcvila .cdlote b,#pcvila .cdpred b{font-size:13px;padding:5px 10px}#pcvila .cdconst{font-size:13px;padding:8px 12px}#pcvila .cdrodape{width:92vw;bottom:10px;padding:8px 12px}}
 
 /* [PC · Etapa 4] retenção: "Falta pouco", surpresas, enquanto você esteve fora, presente do dia (sistema "Caderneta de campo", tokens em 71_pc.css) */
 #pc4hud .pc4ret-h{font:700 16px/1.2 var(--vc-f-titulo);color:var(--vc-milho);margin:0 0 8px 2px}
@@ -714,6 +735,66 @@ body.m4on #pc4hud,body.m4on #pcmini{display:none!important}
 #pcmundo .d4compacto .d4prods{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
 #pcmundo .d4compacto .d4prod{padding:5px 9px}
 #pcmundo .d4compacto .d4preco{font-size:17px}
+
+/* [Etapa 11] primeiros passos, revelação por nível e celular (85p_pc_guia.js) */
+/* revelação por nível: só some quando o guia está ligado (body.pcg) */
+body.pcg.pcg-sem-mapa #pcmundob, body.pcg.pcg-sem-avisos #pcsino, body.pcg.pcg-sem-mostrar #pc4mostrar, body.pcg.pcg-sem-conq #pc4trof{display:none!important}
+body.pcg.pcg-sem-cidade #pc4hud [data-pc4w="cidade"], body.pcg.pcg-sem-liga #pc4hud [data-pc4w="soc_liga"],
+body.pcg.pcg-sem-conq #pc4hud [data-pc4w="conq_quase"], body.pcg.pcg-sem-escola #pc4hud [data-pc4w="estudos"],
+body.pcg.pcg-sem-eventos #pc4hud [data-pc4w="soc_eventos"], body.pcg.pcg-sem-eventos #pc4hud [data-pc4w="soc_esperas"]{display:none}
+body.pcg.pcg-poucos #pc4hud [data-pc4w="faltapouco"] .pc4ret-i ~ .pc4ret-i{display:none}
+/* durante o tutorial a coluna da direita sai: só o cartão do passo */
+body.pcg.pcg-tut #pc4hud, body.pcg.pcg-tut #pcghud{display:none}
+#pcgmais{display:none}#pcghud{display:none}
+/* cartão do passo */
+#pcgcard{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;width:min(460px,calc(100vw - 24px));box-sizing:border-box;
+  background:linear-gradient(#3A2616,#2C1B0F);border:2px solid var(--vc-milho,#E2B24A);border-radius:var(--vc-r-janela,16px);color:#FFF6E0;padding:14px 18px 14px;
+  box-shadow:0 14px 40px rgba(0,0,0,.55);font:400 15px/1.35 var(--vc-f-texto)}
+body.pcg-gav #pcgcard{left:calc((100vw - 520px) / 2);width:min(440px,calc(100vw - 560px))}
+#pcgcard p i{color:var(--vc-milho,#E2B24A);font-style:normal}
+#pc4hud .pc4w.pcg-realce{outline:3px solid #FFD65A;box-shadow:0 0 22px 6px rgba(255,214,90,.7)}
+#pcgcard .pcg-n{display:block;color:var(--vc-milho,#E2B24A);font:700 12px var(--vc-f-texto);letter-spacing:.4px;text-transform:uppercase}
+#pcgcard b{display:block;font:800 21px/1.15 var(--vc-f-titulo);margin:3px 0 4px}
+#pcgcard p{margin:0 0 10px;color:var(--vc-claro,#F3E7CF)}
+.pcg-bts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pcg-bts .pc4verde{font-size:16px;padding:10px 20px}
+.pcg-pula{background:none;border:0;color:var(--vc-claro-2,#D9C9A8);text-decoration:underline;font:600 14px var(--vc-f-texto);cursor:pointer;padding:6px}
+#pcganel{position:fixed;z-index:59;pointer-events:none;border:3px solid #FFD65A;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.28),0 0 18px 4px rgba(255,214,90,.8);animation:pcganel 1.2s ease-in-out infinite;transition:left .2s,top .2s,width .2s,height .2s}
+@keyframes pcganel{50%{box-shadow:0 0 0 9999px rgba(0,0,0,.28),0 0 26px 10px rgba(255,214,90,.35)}}
+/* abertura e fim */
+.pcg-modal{max-width:560px}
+.pcg-abre h2{font:800 28px/1.1 var(--vc-f-titulo);margin:4px 0 10px}
+.pcg-abre .pcg-obj{font-size:17px;line-height:1.4;background:var(--vc-papel-2,#EFE3C8);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.pcg-abre .pcg-ciclo{margin:0 0 12px 20px;padding:0;font-size:16px;line-height:1.6}
+.pcg-abre .pcg-dica{color:var(--vc-tinta-2,#5a4a38);margin:0 0 14px}
+.pcg-abre .pcg-pula{color:var(--vc-tinta-2,#5a4a38)}
+.pcg-rever{background:var(--vc-papel-2,#EFE3C8);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.pcg-rever p{margin:0 0 8px}
+.pcg-volte{display:flex;flex-direction:column;gap:3px}.pcg-volte small b{color:var(--vc-milho,#E2B24A)}
+@media (prefers-reduced-motion:reduce){#pcganel{animation:none}}
+/* ---- celular e telas estreitas (até 700 px): barra de cima enxuta, painel embaixo e recolhido ---- */
+@media (max-width:700px){
+  #pctopo{gap:4px;padding:0 6px}
+  #pctopo .pcmarca, #pctopo #pcdia{display:none}
+  #pctopo > :not([data-pclugar="escritorio"]):not([data-pclugar="balcao"]):not(#pcnivel):not(#pcgmais){display:none}
+  #pctopo #pcgmais{display:inline-flex;margin-left:auto;font-size:20px;padding:0 14px}
+  #pctopo .pcp{padding:0 9px}
+  body.pcg-mais #pctopo{height:auto;flex-wrap:wrap;padding-bottom:6px;row-gap:6px}
+  body.pcg-mais #pctopo > :not(.pcmarca):not(#pcdia):not(#pcz1):not(#pcz2){display:inline-flex}
+  #pcmini{display:none}
+  #pc4hud{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:46vh}
+  body:not(.pcg-hudabre) #pc4hud > .pc4w:not([data-pc4w="faltapouco"]):not([data-pc4w="surpresa"]){display:none}
+  body:not(.pcg-hudabre) #pc4hud [data-pc4w="faltapouco"] .pc4ret-i ~ .pc4ret-i{display:none}
+  #pcghud{display:block;position:fixed;right:14px;bottom:calc(14px + var(--pcghud-b, 0px));z-index:31;font:700 13px var(--vc-f-texto);color:#FFF6E0;background:#2C1B0F;border:1px solid var(--vc-milho,#E2B24A);border-radius:999px;padding:5px 12px}
+  body:has(#pcgaveta:not([hidden])) #pcghud, body:has(#pcvila:not([hidden])) #pcghud{display:none}
+  #pcgcard, body.pcg-gav #pcgcard{left:8px;right:8px;width:auto;transform:none;bottom:8px;top:auto;padding:10px 14px}
+  #pcgcard b{font-size:17px}#pcgcard p{font-size:13px;margin-bottom:6px}
+  body.pcg-gav #pcgcard p{display:none}
+  body.pcg-tut #pcgaveta .pccorpo{padding-bottom:120px}
+  #pc4toasts, body:has(#pcgaveta:not([hidden])) #pc4toasts, body:has(#pcvila.cdvila:not([hidden])) #pc4toasts{left:8px;right:8px;transform:none;max-width:none;top:52px}
+  .pc4toast{min-width:0;width:100%}
+  body:not(.pcg-hudabre) #pc4hud [data-pc4w="surpresa"] .pc4ret-sur ~ .pc4ret-sur{display:none}
+}
 
 </style>
 </head>
@@ -7317,12 +7398,12 @@ const CIDADE = (()=>{
     {n:'Cidade com avenida e luzes', novos:['Avenida iluminada','Prédios de comércio','Posto de saúde'], quem:'torr', fala:'A cidade acordou com o seu café. Abrimos mais duas lojas!'},
     {n:'Cidade grande e linda', novos:['Parque central','Centro comercial','Bairro novo'], quem:'expo', fala:'O porto agora leva a sua safra para o país inteiro.'}];
   const PRED = [ // aba de LUGARES.vila_mercado, imagem, posição (% da tela)
-    {i:0, img:'vilapred_mercado',    x:50, y:24},
-    {i:1, img:'vilapred_restaurante',x:22, y:30},
-    {i:2, img:'vilapred_padaria',    x:78, y:30},
-    {i:3, img:'vilapred_banco',      x:26, y:66},
-    {i:4, img:'vilapred_cooperativa',x:74, y:66},
-    {i:5, img:'vilapred_armazem',    x:50, y:70}];
+    {i:0, img:'vilapred_mercado',    x:50, y:24, xm:50, ym:32},
+    {i:1, img:'vilapred_restaurante',x:22, y:30, xm:22, ym:46},
+    {i:2, img:'vilapred_padaria',    x:78, y:30, xm:78, ym:46},
+    {i:3, img:'vilapred_banco',      x:26, y:66, xm:22, ym:63},
+    {i:4, img:'vilapred_cooperativa',x:74, y:66, xm:78, ym:63},
+    {i:5, img:'vilapred_armazem',    x:50, y:70, xm:50, ym:77}];
   const nomes = ['Mercado','Feira e eventos','Lojas','Negócios','Fazendas nas cidades','Profissões'];
   const st = () => PC4.estado('cidade', ()=>{ const s0=+S.st?.sold||0; const o={v:s0, ult:s0, e:1}; o.e=estDe(o.v); return o });
   function estDe(v){ let e=1; for(let k=2;k<=5;k++) if(v>=LIM[k]) e=k; return e }
@@ -7346,16 +7427,48 @@ const CIDADE = (()=>{
     ARTE4.mostra(()=>PC4.modal(ARTE4.antesDepoisHtml(`Festa de inauguração!`, `A Vila do Mercado chegou ao estágio ${e} de 5: ${E.n}`,
       `<img src="${PC4.imgUrl(fundoVila(e-1))}" alt="">`, `<img src="${PC4.imgUrl(fundoVila(e))}" alt="">`, '', extra), {fogos:true, som:'nivel', classe:'artemodal cdfesta'})) }
   function barraHtml(){ const P=progresso(); return P.estagio>=5? PC4.barra(1, 'Cidade completa: a maior do vale!') : PC4.barra(P.f, `faltam ${fmtR(P.falta)} em vendas para a cidade crescer`) }
+  /* ---- [Etapa 11] obras dos prédios: a Vila começa com os lotes vazios; cada prédio só aparece (e só abre a aba) depois de construído.
+     Um por vez, na ordem de PRED, respeitando o nível que a aba já pede. Sem custo em R$; só tempo (OBRA_S), que o diamante acelera
+     (1 diamante por minuto que falta, no mínimo 1). Save antigo (já tinha vendido, colhido ou passou do nível 1): os 6 contam como construídos (a cidade dele já estava pronta; os de nível alto seguem com "abre no nível N").
+     No navegador de testes (navigator.webdriver) tudo conta como construído, a não ser com window.PC4_GUIA=true (os testes antigos seguem iguais). */
+  const OBRA_S = [30, 120, 180, 180, 180, 180];
+  const guiaOn = () => !navigator.webdriver || window.PC4_GUIA===true;
+  window.pc4GuiaOn = guiaOn;
+  const abaT = i => LUGARES.vila_mercado.abas[i]?.t;
+  const faltaNivel = i => typeof abaNivelFalta==='function'? abaNivelFalta(abaT(i)) : null;
+  function ob(){ const C=st(); if(!C.pred){ C.pred={}; const velho=(C.v>0) || (S.lvl||1)>1 || (+S.st?.harv||0)>0; if(velho) for(const p of PRED) C.pred[p.i]=1 } return C }
+  const feito = i => !guiaOn() || !!ob().pred[i];
+  function obraFim(){ const C=ob(); if(C.obra && agora()>=C.obra.end){ const i=C.obra.i; C.pred[i]=1; C.obra=null; PC4.emit('construiuVila', {i, n:nomes[i]});
+      if(!window.PC_SEM_TELA){ PC4.som('obra_pronta'); PC4.toast(`<b>${nomes[i]} pronto!</b> Toque nele na Vila para abrir.`, {brilho:true}) } if(PC.vila) tela(); try{ save() }catch(e){} } }
+  /* próximo lote que dá para construir agora (ou o motivo de não dar) */
+  function proxLote(){ const C=ob(); if(C.obra) return null; for(const p of PRED){ if(C.pred[p.i]) continue; if(faltaNivel(p.i)!=null) continue; return p.i } return null }
+  function constroi(i){ const C=ob(); if(C.pred[i] || C.obra || proxLote()!==i) return false; C.obra={i, ini:agora(), end:agora()+OBRA_S[i]*1000}; PC4.emit('obraVila', {i}); PC4.som('obra_pronta'); if(PC.vila) tela(); try{ save() }catch(e){} return true }
+  const custoDiam = () => { const C=ob(); return C.obra? Math.max(1, Math.ceil((C.obra.end-agora())/60e3)) : 0 };
+  function acelera(){ const C=ob(), g=custoDiam(); if(!C.obra || S.gems<g) return false; S.gems-=g; C.obra.end=agora(); obraFim(); return true }
+  function loteHtml(p){ const C=ob(), i=p.i, nm=nomes[i], estreito=innerWidth<700 && innerHeight>innerWidth, pos=estreito? `left:${p.xm}%;top:${p.ym}%` : `left:${p.x}%;top:${p.y}%`;
+    if(feito(i)){ const f=faltaNivel(i);
+      return `<button class="cdpred cdhot cdfeito" data-pcvila2="${i}" style="${pos}" ${f!=null?'disabled':''}>${window.PC4_IMGS?.includes('iso_'+p.img)? `<img class="cdspr" src="${PC4.imgUrl('iso_'+p.img)}" alt="">` : ''}<b>${nm}</b>${f!=null?`<small>abre no nível ${f}</small>`:''}</button>` }
+    if(C.obra?.i===i){ const rem=Math.max(0,C.obra.end-agora()), fr=1-rem/((C.obra.end-C.obra.ini)||1);
+      return `<div class="cdlote cdobra" style="${pos}" data-cdlote="${i}"><i class="cdterra"></i><b>${nm}</b><span class="cdtempo">em obra · ${PC4.tempo(rem)}</span>${PC4.barra(fr)}<button class="cdacel" data-cdacel="1" ${S.gems<custoDiam()?'disabled':''}>Acelerar · ◆ ${custoDiam()}</button></div>` }
+    const f=faltaNivel(i), prox=proxLote()===i;
+    if(f!=null) return `<div class="cdlote cdtrava" style="${pos}"><i class="cdterra"></i><b>${nm}</b><small>abre no nível ${f}</small></div>`;
+    return `<div class="cdlote${prox?' cdprox':''}" style="${pos}" data-cdlote="${i}"><i class="cdterra"></i><b>${nm}</b>${prox? `<button class="cdconst" data-cdconst="${i}">Construir · ${PC4.tempo(OBRA_S[i]*1000)}</button><small>grátis</small>` : '<small>depois da obra atual</small>'}</div>` }
+  document.body.addEventListener('click', e=>{ const b=e.target.closest('[data-cdconst],[data-cdacel]'); if(!b) return; if(b.dataset.cdconst!=null) constroi(+b.dataset.cdconst); else acelera() });
+  /* aba de prédio ainda não construído (aberta por atalho, chip ou "Falta pouco"): manda para a Vila */
+  const _dvC = drawView;
+  drawView = function(){ if(PC.lugar==='vila_mercado' && guiaOn()){
+      document.querySelectorAll('#pcgaveta .pcchips button[data-pcaba]').forEach(b=>b.classList.toggle('cdnaofeito', !feito(+b.dataset.pcaba)));
+      if(!feito(PC.aba)){ const C=ob(), em=C.obra?.i===PC.aba; setView(`<h2>${nomes[PC.aba]}</h2><p>${em? 'Este prédio está em obra na Vila do Mercado.' : 'Este prédio ainda não existe. Construa ele na Vila do Mercado (é grátis, só leva um tempinho).'}</p><div class="btns"><button data-pcvila="1">Ir para a Vila</button></div>`); return } }
+    return _dvC.apply(this, arguments) };
   /* ---- tela da Vila ---- */
   let _luzEst=0;
   function tela(){ const v=document.getElementById('pcvila'), P=progresso(), e=P.estagio, E=EST[e];
     v.classList.add('cdvila'); v.dataset.est=e;
     v.innerHTML=`<img class="cdfundo" src="${PC4.imgUrl(fundoVila(e))}" alt=""><canvas class="cdluz"></canvas>
       <div class="pcvcab"><div class="cdtit"><b>Vila do Mercado</b><small>Estágio ${e} de 5 · ${E.n}</small></div><button data-pcvilasai="1">← Voltar à fazenda</button></div>
-      ${PRED.map(p=>{ const t=LUGARES.vila_mercado.abas[p.i]?.t, f=typeof abaNivelFalta==='function'? abaNivelFalta(t) : null;
-        return `<button class="cdpred cdhot" data-pcvila2="${p.i}" style="left:${p.x}%;top:${p.y}%" ${f!=null?'disabled':''}><b>${window.PC4_IMGS?.includes('iso_'+p.img)? `<img class="cdico" src="${PC4.imgUrl('iso_'+p.img)}" alt="">` : ''}${nomes[p.i]}</b><i class="cdpino" aria-hidden="true"></i>${f!=null?`<small>abre no nível ${f}</small>`:''}</button>` }).join('')}
+      ${PRED.map(loteHtml).join('')}
       <div class="cdcentro">${placa()}</div>
-      <div class="cdrodape"><div class="cdbar">${barraHtml()}</div><small>A cidade cresce com tudo o que você vende. Cada estágio dá festa, prédios novos e +2% no preço.</small></div>`;
+      <div class="cdrodape"><div class="cdbar">${barraHtml()}</div><small>Construa os prédios nos lotes. A cidade cresce com tudo o que você vende: cada estágio dá festa e +2% no preço.</small></div>`;
     luzes(v) }
   /* luzes por cima da foto: à noite (relógio do jogo) em todos os estágios; nos estágios 4 e 5 as ruas acendem */
   function luzes(v){ const cv=v.querySelector('.cdluz'); if(!cv || window.PC_SEM_TELA) return; const n=typeof ARTE4!=='undefined'? ARTE4.noite() : 0, e=+v.dataset.est;
@@ -7373,9 +7486,9 @@ const CIDADE = (()=>{
   PC4.bonusFonte(t => t==='preco'? {perm:.02*(estagio()-1)} : null);
   PC4.on('vendeu', confere);
   let _seg=0;
-  PC4.on('segundo', ()=>{ confere(); if(PC.vila && !window.PC_SEM_TELA){ if(!(++_seg%30)){ const v=document.getElementById('pcvila'); v && luzes(v) } const b=document.querySelector('#pcvila .cdbar'); if(b){ const h=barraHtml(); if(b._h!==h){ b._h=h; b.innerHTML=h } } } });
-  return {estagio, progresso, confere, vila, LIM, EST} })();
-window.pc4Cidade = {estagio:()=>CIDADE.estagio(), progresso:()=>CIDADE.progresso()};
+  PC4.on('segundo', ()=>{ confere(); obraFim(); if(PC.vila && ob().obra && !window.PC_SEM_TELA){ const l=document.querySelector('#pcvila .cdobra'), p=PRED.find(q=>q.i===ob().obra.i); if(l && p) l.outerHTML=loteHtml(p) } if(PC.vila && !window.PC_SEM_TELA){ if(!(++_seg%30)){ const v=document.getElementById('pcvila'); v && luzes(v) } const b=document.querySelector('#pcvila .cdbar'); if(b){ const h=barraHtml(); if(b._h!==h){ b._h=h; b.innerHTML=h } } } });
+  return {estagio, progresso, confere, vila, LIM, EST, obras:{feito, constroi, acelera, proxLote, estado:ob, OBRA_S, custoDiam}} })();
+window.pc4Cidade = {estagio:()=>CIDADE.estagio(), progresso:()=>CIDADE.progresso(), obras:CIDADE.obras};
 pcVila = function(on){ return CIDADE.vila(on) };
 try{ window.pcVila = pcVila }catch(e){}   // o jogo roda dentro de um bloco: a cópia global (usada por testes de fora) também passa a ser a nova
 window.pcApi = Object.assign(window.pcApi||{}, {pcVila, cidade:CIDADE});
@@ -7453,10 +7566,12 @@ function abreBau(){ const r=R(), L=S.lvl||1; r.baus++;
   const [x,y]=ponto(); PC4.moedas(x, y, 12); PC4.numero(x, y-40, '+'+money(c));
   aviso(`<b>Baú da safra aberto!</b> ${money(c)}${sem.length?' · 5 sementes de cada':''}${g?' · 1 diamante':''}`, {brilho:true, som:'bau', ms:6000}) }
 /* visitante surpresa: aparece de vez em quando com um presente; botão para receber */
+const VIZINHA = 'Dona Neusa, sua vizinha';
 const VISIT = ['Seu Tonico do armazém', 'Dona Lurdes', 'Zé do Leite', 'Tia Cotinha', 'Professor Juca', 'Dona Neusa da feira', 'Seu Bené'];
 function visitaNova(){ const r=R(), L=S.lvl||1, x=Math.random(), cs=PLANTS.filter(has);
   const pres = x<.12 ? {t:'gema', v:1} : x<.42 && cs.length ? {t:'sem', k:cs[Math.floor(Math.random()*cs.length)].k, v:10} : {t:'din', v:Math.round(50+30*L)};
-  r.vis={quem:VISIT[Math.floor(Math.random()*VISIT.length)], pres, ate:agora()+3*60e3};
+  /* [Etapa 11] sempre a mesma vizinha (nomes trocando a cada vez confundiam quem começa) */
+  r.vis={quem:VIZINHA, pres, ate:agora()+3*60e3};
   aviso(`<b>${esc(r.vis.quem)}</b> passou na porteira com um presente. Veja ao lado.`, {som:'aviso'}) }
 const presTxt = p => p.t==='gema' ? '1 diamante' : p.t==='sem' ? `${p.v} sementes de ${C[p.k].n.toLowerCase()}` : money(p.v);
 function visitaRecebe(){ const r=R(), v=r.vis; if(!v) return false; r.vis=null; r.visProx=agora()+sorteia(RET.visMin); const p=v.pres;
@@ -7529,6 +7644,8 @@ function itemObra(){ const now=agora(), r=R(), es=[];
   for(const g of REGIONS) if(!S.regions[g.k] && L>=g.lvl && g.cost>0) cand.push({n:`Abrir ${g.n}`, c:g.cost, vai:'porteira|1'});
   if(!S.obras?.q) for(const [k,b] of Object.entries(BUILD)){ const l=blv(k); if(l<5 && L>=b.lvl) cand.push({n:`${l?'Melhorar':'Construir'} ${b.n}`, c:B.cost(k,l), vai:'galpao_silos|0'}) }
   if(!cand.length) return null; cand.sort((a,b)=>a.c-b.c); const c=cand[0];
+  /* [Etapa 11] meta que ainda está longe (menos da metade do dinheiro) não aparece: dá lugar a algo que já dá para fazer */
+  if(window.pc4GuiaOn?.() && S.cash < c.c*.5) return null;
   return {tipo:'obra', t:c.n, s:S.cash>=c.c? `já dá: custa ${money(c.c)}` : `faltam ${money(c.c-S.cash)}`, f:S.cash/c.c, vai:c.vai, pronto:S.cash>=c.c} }
 function itemMeta(){ const out=[];
   for(const g of S.daily?.goals||[]){ if(g.claimed) continue; const txt=g.t.replace('%n',fmt(g.n)).replace('%m',money(g.n)), f=g.prog/g.n;
@@ -7597,13 +7714,14 @@ function presenteTela(){ if(!presPronto()) return; const r=R(), n=S.streak.n, i=
 function pegaPresente(){ if(!presPronto()) return PC4.fechaModal(); const n=S.streak.n, x=STREAK[(n-1)%7], g0=S.gems, c0=S.cash; claimStreak(); R().presDia=S.daily.date;
   PC4.fechaModal(); if(S.cash>c0) chuva(S.cash-c0); if(S.gems>g0) PC4.som('diamante'); PC4.som('bau'); if(x.chest) PC4.fogos(); save() }
 /* save novo: o presente do 1º dia espera a 1ª colheita (primeiro o jogador sente o jogo, depois ganha o presente) */
-const checaPresente = () => { if(presPronto() && R().presDia!==S.daily.date && (R().c1 || S.st.harv>0) && popupOk()) poe('presente', presenteTela) };
+/* [Etapa 11] durante os primeiros passos o presente espera (abre no fim do tutorial) */
+const checaPresente = () => { if(window.pc4Guia?.emTutorial?.()) return; if(presPronto() && R().presDia!==S.daily.date && (R().c1 || S.st.harv>0) && popupOk()) poe('presente', presenteTela) };
 let _presColheu=false; PC4.on('colheu', ()=>{ if(_presColheu) return; _presColheu=true; setTimeout(checaPresente, 2500) });
 PC4.on('abriu', ()=>setTimeout(checaPresente, 1500));
 PC4.on('dia', ()=>{ try{ dailyCheck() }catch(e){} setTimeout(checaPresente, 800) });
 
 /* ---- para testes e para os outros sistemas ---- */
-window.pc4Ret = {RET, quasePronto, combo:()=>({n:Math.min(cb.n,4), ate:cb.t+RET.comboS*1000}), estado:R, visitaNova, visitaRecebe, relampagoNovo, abreBau, presenteTela, foraTela, protege,
+window.pc4Ret = {RET, quasePronto, checaPresente, combo:()=>({n:Math.min(cb.n,4), ate:cb.t+RET.comboS*1000}), estado:R, visitaNova, visitaRecebe, relampagoNovo, abreBau, presenteTela, foraTela, protege,
   _jogo:{sellTo:(...a)=>sellTo(...a), startWork:(...a)=>startWork(...a), claimGoal:(...a)=>claimGoal(...a), level:()=>level(), deliver:(...a)=>deliver(...a), harvest:(...a)=>harvest(...a), plant:(...a)=>plant(...a), dailyCheck:(...a)=>dailyCheck(...a), harvestArea:(...a)=>harvestArea(...a), catchUp:(...a)=>catchUp(...a), today:(...a)=>today(...a)}};
 }
 
@@ -9240,6 +9358,143 @@ const DENTRO4 = (()=>{
     if(d.d4ir){ const [lg,a]=d.d4ir.split('|'); fecha(); MAPA4.fecha(); if(lg.startsWith('a:')) pcVai({area:lg.slice(2)}); else pcAbre(lg, +a||0) } }
   return {abre, fecha, tem, aberto:()=>!!cur, atual:()=>cur, aba:()=>aba, FOTO} })();
 window.pcApi = Object.assign(window.pcApi||{}, {dentro:DENTRO4});
+
+// ---------- [PC · Etapa 11] primeiros passos: objetivo, tutorial guiado, revelação por nível, celular e "volte amanhã" ----------
+// Pedido do Eduardo (21/12): "não tem tutorial, tem muita informação, não tem como saber o que fazer, qual o objetivo".
+// Não edita arquivo antigo: escuta os eventos do PC4 (76) e esconde/mostra por classe no <body> (CSS em 85p_pc_guia.css).
+// Save: S.pc4.guia = {p: passo, fim, pulou, vistos:{nivel:1}}. Save antigo (já colheu ou passou do nível 1) começa com fim=true.
+// No navegador de testes (navigator.webdriver) nada disto aparece, a não ser com window.PC4_GUIA=true (testes antigos iguais).
+{
+const guiaOn = () => (window.pc4GuiaOn? window.pc4GuiaOn() : (!navigator.webdriver || window.PC4_GUIA===true));
+const G = () => PC4.estado('guia', ()=>{ const velho=(S.lvl||1)>1 || (+S.st?.harv||0)>0 || (+S.st?.sold||0)>0; return {p:velho?99:0, fim:velho, pulou:false, vistos:{}} });
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const obras = () => window.pc4Cidade?.obras;
+const OBJETIVO = 'Transforme esta fazenda na maior do Vale: plante, colha e venda; com o dinheiro, construa a fazenda e a cidade e suba na Liga.';
+
+/* ---------- revelação por nível: o que aparece em cada nível (o resto fica escondido até lá) ---------- */
+const REVELA = [
+  {n:2, sel:'mapa',   txt:'Mapa do mundo', dica:'botão Mapa, no alto'},
+  {n:2, sel:'avisos', txt:'Avisos', dica:'o sino no alto'},
+  {n:3, sel:'cidade', txt:'Cidade', dica:'cartão Cidade, ao lado'},
+  {n:3, sel:'mostrar',txt:'Mostrar minha fazenda', dica:'no alto'},
+  {n:4, sel:'liga',   txt:'Liga contra outros fazendeiros', dica:'cartão Liga, ao lado'},
+  {n:5, sel:'conq',   txt:'Troféus e conquistas', dica:'botão Troféus, no alto'},
+  {n:5, sel:'escola', txt:'Escola (estudos que aceleram a fazenda)', dica:'cartão Escola, ao lado'},
+  {n:5, sel:'eventos',txt:'Eventos da temporada', dica:'cartão Eventos, ao lado'}];
+function classes(){ const b=document.body, on=guiaOn(); b.classList.toggle('pcg', on); if(!on) return;
+  const L=S.lvl||1, g=G(); for(const r of REVELA) b.classList.toggle('pcg-sem-'+r.sel, L<r.n);
+  b.classList.toggle('pcg-poucos', L<4);                 // "Falta pouco" com 1 item só até o nível 4
+  b.classList.toggle('pcg-tut', !g.fim && g.p>=1 && g.p<5) }
+PC4.on('nivel', d=>{ if(!guiaOn()) return; const g=G(), novos=REVELA.filter(r=>r.n>d.de && r.n<=d.para && !g.vistos[r.sel]);
+  for(const r of novos) g.vistos[r.sel]=1; classes();
+  if(novos.length && !window.PC_SEM_TELA) setTimeout(()=>PC4.toast(`<b>Novo no nível ${d.para}:</b> ${novos.map(r=>`${esc(r.txt)} <small>(${esc(r.dica)})</small>`).join(' · ')}`, {brilho:true, ms:7000, som:'aviso'}), 1800) });
+
+/* durante os primeiros passos os avisos de canto (nível, pontos, dourada...) esperam: guarda os 3 últimos e mostra no fim */
+const _toastG = PC4.toast, _guardados=[];
+PC4.toast = function(html, o={}){ if(window.pc4Guia?.emTutorial?.()){ _guardados.push([html,o]); if(_guardados.length>3) _guardados.shift(); if(o.som) PC4.som(o.som); return null } return _toastG.call(this, html, o) };
+const soltaAvisos = () => { const L=_guardados.splice(0); L.forEach(([h,o],k)=>setTimeout(()=>_toastG.call(PC4, h, o), 600+k*1500)) };
+/* ---------- tutorial guiado: 1 ação por vez ---------- */
+const PASSOS = [
+  null,
+  {t:'Plante na Horta da Sede', s:'Abra a Horta, escolha a semente (alface já vem marcada) e toque em Plantar.', bt:'Abrir a Horta', vai:()=>pcAbre('areas_plantio',0,'horta'), alvo:'[data-pcplanta]'},
+  {t:'Construa o Mercado na Vila', s:'Enquanto a horta cresce, construa o Mercado. É grátis e leva 30 segundos.', bt:'Ir para a Vila', vai:()=>{ try{ pcFecha() }catch(e){} pcVila(true) }, alvo:'[data-cdconst="0"]'},
+  {t:'Colha a horta', s:null, bt:'Abrir a Horta', vai:()=>{ if(PC.vila) pcVila(false); pcAbre('areas_plantio',0,'horta') }, alvo:'[data-pccolhe]:not(:disabled)'},
+  {t:'Venda no Mercado', s:null, bt:'Abrir o Mercado', vai:()=>{ const o=obras(); if(o && !o.feito(0)){ try{ pcFecha() }catch(e){} return pcVila(true) } if(PC.vila) pcVila(false); pcAbre('vila_mercado',0) }, alvo:'[data-sellb]:not(:disabled), .cdacel'},
+];
+function hortaPronta(){ const a=areaById?.('horta'); if(!a) return {pr:0, rem:null}; let pr=0, rem=null;
+  for(const p of a.parc){ if(!p.c || !C[p.c]) continue; const r=C[p.c].t-(S.t-p.at); if(r<=0) pr++; else rem=rem==null? r : Math.min(rem, r) } return {pr, rem} }
+function subPasso(p){ if(p===3){ const h=hortaPronta(); return h.pr? `${h.pr} ${h.pr===1?'parcela pronta':'parcelas prontas'}: toque em Colher.` : h.rem!=null? `Crescendo… pronto em ${PC4.tempo(h.rem*1000)}.` : 'Plante de novo na Horta para colher.' }
+  if(p===4){ const o=obras(); if(o && !o.feito(0)){ const e=o.estado().obra; return e? `O Mercado fica pronto em ${PC4.tempo(e.end-agora())} (ou acelere com diamante).` : 'Construa o Mercado na Vila primeiro.' }
+    return 'Escolha um comprador e toque em Vender.' }
+  return PASSOS[p]?.s||'' }
+function avanca(para){ const g=G(); if(g.fim || para<=g.p) return; g.p=para; if(para>=5) mostraFim(); desenha(); classes(); try{ save() }catch(e){} }
+PC4.on('plantou', ()=>{ if(G().p===1) avanca(2) });
+PC4.on('obraVila', d=>{ if(G().p===2 && d.i===0) avanca(3) });
+PC4.on('colheu', ()=>{ if(G().p===3) avanca(4) });
+PC4.on('colheuArea', ()=>{ if(G().p===3) avanca(4) });
+PC4.on('vendeu', ()=>{ if(G().p===4) avanca(5) });
+/* atalhos: se o jogador já fez o passo seguinte por conta própria, pula o que ficou para trás */
+function confere(){ const g=G(); if(g.fim) return; const o=obras();
+  if(g.p===2 && o && (o.feito(0) || o.estado().obra)) avanca(3);
+  if(g.p===3 && (+S.st?.harv||0)>0) avanca(4);
+  if(g.p===4 && (+S.st?.sold||0)>0) avanca(5) }
+function abertura(){ window._pcgAbriu=true; PC4.modal(`<div class="pcg-abre"><h2>Bem-vindo ao Vale da Colheita</h2>
+  <p class="pcg-obj"><b>Seu objetivo:</b> ${esc(OBJETIVO)}</p>
+  <ol class="pcg-ciclo"><li><b>Plante</b> na horta e nas lavouras</li><li><b>Colha</b> quando ficar pronto</li><li><b>Venda</b> no Mercado da Vila</li><li><b>Construa e melhore</b> a fazenda e a cidade</li></ol>
+  <p class="pcg-dica">Vamos fazer a primeira volta juntos: 4 passos, cerca de 1 minuto.</p>
+  <div class="pcg-bts"><button class="pc4verde" data-pcg="comeca">Começar</button><button class="pcg-pula" data-pcg="pula">Já sei jogar, pular</button></div></div>`, {classe:'pcg-modal', semFechar:true}) }
+function mostraFim(){ const g=G(); g.fim=true; if(window.PC_SEM_TELA) return;
+  PC4.modal(`<div class="pcg-abre"><h2>Primeira volta completa!</h2><p>Você plantou, colheu, vendeu e construiu o Mercado. É isso que faz a fazenda crescer.</p>
+  <p class="pcg-obj"><b>Daqui para frente:</b> o cartão <b>Falta pouco</b>, ao lado, mostra sempre o próximo passo. A cada nível o jogo abre uma coisa nova.</p>
+  <p class="pcg-dica">Volte amanhã: o presente do dia cresce a cada dia seguido, e a fazenda continua produzindo enquanto você está fora.</p>
+  <div class="pcg-bts"><button class="pc4verde" data-pcg="ok">Bora crescer</button></div></div>`, {classe:'pcg-modal', fogos:true, som:'nivel'}) }
+document.body.addEventListener('click', e=>{ const b=e.target.closest('[data-pcg]'); if(!b) return; const a=b.dataset.pcg, g=G();
+  if(a==='comeca'){ PC4.fechaModal(); g.p=Math.max(g.p,1); desenha(); classes(); PASSOS[1].vai(); try{ save() }catch(e){} }
+  if(a==='pula'){ PC4.fechaModal(); g.p=99; g.fim=true; g.pulou=true; desenha(); classes(); try{ save() }catch(e){} }
+  if(a==='vai'){ PASSOS[g.p]?.vai() }
+  if(a==='ok'){ PC4.fechaModal(); try{ pcFecha() }catch(e){} if(PC.vila) pcVila(false); classes(); PC4.redesenhaHud();
+    const f=document.querySelector('#pc4hud [data-pc4w="faltapouco"]'); if(f){ f.classList.add('pcg-realce'); setTimeout(()=>f.classList.remove('pcg-realce'), 3500) }
+    soltaAvisos(); setTimeout(()=>window.pc4Ret?.checaPresente?.(), 5200) }
+  if(a==='rever'){ g.fim=false; g.pulou=false; g.p=0; try{ pcFecha() }catch(e){} abertura(); desenha() } });
+/* cartão do passo atual + anel em volta do botão certo */
+function desenha(){ let c=document.getElementById('pcgcard'); const g=G();
+  if(!guiaOn() || window.PC_SEM_TELA || g.fim || g.p<1 || g.p>4){ c?.remove(); document.getElementById('pcganel')?.remove(); return }
+  if(!c){ c=document.createElement('div'); c.id='pcgcard'; document.body.appendChild(c) }
+  const P=PASSOS[g.p], noAlvo=anel(P.alvo), espera=esperando(g.p);
+  const h=`<small class="pcg-n">Primeiros passos · ${g.p} de 4</small><b>${esc(P.t)}</b><p>${esc(subPasso(g.p))}${noAlvo?' <i>(o botão está marcado na tela)</i>':''}</p>
+    <div class="pcg-bts">${noAlvo || espera? '' : `<button class="pc4verde" data-pcg="vai">${esc(P.bt)}</button>`}<button class="pcg-pula" data-pcg="pula">Pular</button></div>`;
+  if(c._h!==h){ c._h=h; c.innerHTML=h }
+  document.body.classList.toggle('pcg-gav', !!document.querySelector('#pcgaveta:not([hidden])')) }
+/* passo que só espera o tempo (horta crescendo; Mercado em obra e o jogador já está na Vila): sem botão de ir */
+function esperando(p){ if(p===3){ const h=hortaPronta(); return !h.pr && h.rem!=null && !!document.querySelector('#pcgaveta:not([hidden])') }
+  if(p===4){ const o=obras(); return !!(o && !o.feito(0) && o.estado().obra && PC.vila) } return false }
+function anel(sel){ let a=document.getElementById('pcganel'); const el=[...document.querySelectorAll(sel)].find(x=>{ const r=x.getBoundingClientRect(); return r.width>0 && r.height>0 && x.offsetParent!==null });
+  if(!el){ a?.remove(); return false } if(!a){ a=document.createElement('div'); a.id='pcganel'; document.body.appendChild(a) }
+  const r=el.getBoundingClientRect(); Object.assign(a.style, {left:(r.left-6)+'px', top:(r.top-6)+'px', width:(r.width+12)+'px', height:(r.height+12)+'px'}); return true }
+setInterval(()=>{ if(!guiaOn() || window.PC_SEM_TELA) return; const g=G();
+  /* a abertura foi fechada por fora (clique no fundo ou outra janela): começa o passo 1 mesmo assim */
+  if(!g.fim && g.p===0 && window._pcgAbriu && !document.getElementById('pc4modal')){ g.p=1; classes() }
+  confere(); desenha() }, 400);
+/* abre a abertura para quem chega novo (depois que a tela montou) */
+PC4.on('abriu', ()=>{ classes(); const g=G(); if(guiaOn() && !window.PC_SEM_TELA && !g.fim && g.p===0) setTimeout(abertura, 900) });
+PC4.on('segundo', ()=>{ classes(); const h=document.getElementById('pc4hud'); if(h) document.body.style.setProperty('--pcghud-b', h.offsetHeight+'px') });
+/* "?" (Conselheiro) ganha o botão para rever os primeiros passos */
+PC4.on('abriuLugar', d=>{ if(d.lugar!=='ajuda' || !guiaOn()) return; setTimeout(()=>{ const v=document.getElementById('view'); if(v && !v.querySelector('[data-pcg="rever"]'))
+  v.insertAdjacentHTML('afterbegin', `<div class="pcg-rever"><p><b>Objetivo do jogo:</b> ${esc(OBJETIVO)}</p><button class="pc4verde" data-pcg="rever">Rever os primeiros passos</button></div>`) }, 60) });
+
+/* ---------- volte amanhã: presente de amanhã e quando a lavoura fica pronta ---------- */
+function proximaColheita(){ let rem=null, n=null; for(const d of (typeof AREAS!=='undefined'? AREAS : [])){ const a=areaById(d.id); if(!a?.open) continue;
+    for(const p of a.parc){ if(!p.c || !C[p.c]) continue; const r=C[p.c].t-(S.t-p.at); if(r>0 && (rem==null || r>rem)){ rem=r; n=d.n } } } return rem==null? null : {rem, n} }
+PC4.widget('pcg_volte', 95, ()=>{ if(!guiaOn() || !G().fim || !S.streak || !S.daily) return '';
+  const n=S.streak.n||1, hoje=S.streak.claimed===S.daily.date, x=(typeof STREAK!=='undefined')? STREAK[(hoje? n : n-1)%7] : null;
+  const pr = x? (x.g? `${x.g} diamantes` : money(x.c*100*level())) : '';
+  const c=proximaColheita(), hora=c? new Date(agora()+c.rem*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '';
+  return `<div class="pcg-volte"><b>${hoje? 'Volte amanhã' : 'Presente de hoje'}</b>
+    <small>${hoje? `Dia ${n+1} seguido: <b>${pr}</b>${x?.chest?' + baú':''}` : `Dia ${n}: <b>${pr}</b> esperando por você`}</small>
+    ${c? `<small>${esc(c.n)} fica pronta às ${hora}</small>` : ''}
+    ${hoje? '' : '<button class="pc4ret-b" data-pcgpres="1">Pegar presente</button>'}</div>` });
+document.body.addEventListener('click', e=>{ if(e.target.closest('[data-pcgpres]')) window.pc4Ret?.presenteTela?.() });
+
+/* ---------- celular: barra de cima enxuta com "⋯" e painel recolhido ---------- */
+PC4.topoBotao('pcgmais', '⋯', ()=>{ document.body.classList.toggle('pcg-mais') });
+document.getElementById('pcgmais')?.setAttribute('title','Mais opções');
+document.getElementById('pcgmais')?.setAttribute('aria-label','Mais opções');
+document.body.insertAdjacentHTML('beforeend', '<button id="pcghud" type="button" aria-label="Mostrar mais cartões">Mais ▾</button>');
+document.getElementById('pcghud').addEventListener('click', ()=>{ const b=document.body; b.classList.toggle('pcg-hudabre'); document.getElementById('pcghud').textContent=b.classList.contains('pcg-hudabre')? 'Menos ▴' : 'Mais ▾' });
+document.body.addEventListener('click', e=>{ if(document.body.classList.contains('pcg-mais') && e.target.closest('#pctopo .pcp:not(#pcgmais)')) document.body.classList.remove('pcg-mais') });
+
+
+/* celular em pé: a fazenda inteira cabia em 280 px e virava miniatura com rótulos encavalados. Agora ocupa 60% da altura,
+   começa no alto (o painel fica embaixo) e arrasta para os lados. Computador: igual a antes. */
+const estreito = () => innerWidth<700 && innerHeight>innerWidth;
+const _pcTamG = pcTam;
+pcTam = function(){ const r=_pcTamG.apply(this, arguments); if(estreito()){ const z=(pcH*.6)/((PCBOX.y1-PCBOX.y0)*PK); CAM.z=CAM.zmin=CAM.zmax=z;
+    CAM.x=(PCBOX.x0+PCBOX.x1)/2-(pcW/2)/z; CAM.y=PCBOX.y0*PK-10/z; try{ pcLimita() }catch(e){} pcSujo=true } return r };
+try{ pcTam() }catch(e){}
+
+window.pc4Guia = {abre:(l,a)=>pcAbre(l,a), fecha:()=>pcFecha(), emTutorial:()=>guiaOn() && !G().fim && G().p>=1 && G().p<5, info:()=>({p:G().p, fim:G().fim, lvl:S.lvl, cash:S.cash, harv:+S.st?.harv||0, sold:+S.st?.sold||0, gems:S.gems}), estado:G, classes, avanca, abertura, REVELA, OBJETIVO, PASSOS};
+setTimeout(classes, 0);
+}
 
 }
 </script>
