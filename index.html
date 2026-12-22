@@ -678,6 +678,35 @@ body.m4on #pc4hud,body.m4on #pcmini{display:none!important}
 #pcmundo.m4sem-i .m4ico,#pcmundo.m4sem-i .m4inf>.m4tun{display:none}
 #pcmundo.m4sem-e .m4est{display:none}
 
+/* [Etapa 13] nomes das regiões no mundo, rótulos dos lugares sem encavalar e mapa no celular */
+#pcmundo .m4nomes{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#pcmundo .m4nm{position:absolute;white-space:pre;text-align:center;font:700 13px/1.12 var(--vc-f-titulo);color:#FFF9EA;letter-spacing:.2px;
+  text-shadow:0 0 3px #120c06,0 0 3px #120c06,0 1px 2px #120c06,0 0 7px rgba(18,12,6,.9)}
+#pcmundo .m4nm.n-sua{color:#FFD873;font-size:14px}
+#pcmundo .m4nm.n-prot{color:#D5EBC8;font-style:italic}
+#pcmundo .m4p.meu{display:block;width:14px;height:14px;min-width:0;min-height:0;box-shadow:none}
+#pcmundo .m4p.meu.t-sede{width:20px;height:20px}
+#pcmundo .m4p.meu.t-vila{width:11px;height:11px}
+#pcmundo .m4p.meu i{display:block;box-sizing:border-box;position:relative}
+#pcmundo .m4p.meu i:before{content:'';position:absolute;inset:-12px}
+#pcmundo .m4p.meu b{position:absolute;font-size:14px}
+#pcmundo .m4p.meu.m4oc b{visibility:hidden}
+#pcmundo .m4p.meu.m4oc:hover b,#pcmundo .m4p.meu.m4oc:focus-visible b{visibility:visible}
+#pcmundo .m4p.meu:hover,#pcmundo .m4p.meu:focus-visible{z-index:6}
+body.m4on #pcghud{display:none!important}
+@media (max-width:699px){
+  #pcmundo .m4cab{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px}
+  #pcmundo .m4tit b{font-size:21px}#pcmundo .m4tit small{font-size:13px}
+  #pcmundo .m4bts button{white-space:nowrap;font-size:14px;padding:8px 14px}
+  #pcmundo .m4nm{font-size:11px}#pcmundo .m4nm.n-sua{font-size:12px}
+  #pcmundo .m4painel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:38%;padding:12px 16px;box-sizing:border-box;transform:translateY(24px)}
+  #pcmundo .m4dica{white-space:nowrap;font-size:14px}
+  #pcmundo .m4cam{left:auto;right:8px;top:10px;bottom:auto;flex-direction:column}
+  #pcmundo .m4cab:has(.m4volta:not([hidden])) .m4tit{max-width:calc(100vw - 206px)}
+  #pcmundo .m4pbts{position:sticky;bottom:-12px;background:var(--vc-papel);padding:8px 0 10px;margin-bottom:-12px}
+  #pcmundo .m4p.meu b{font-size:12px;padding:2px 8px}
+}
+
 /* [Etapa 7] telas de dentro dos lugares do mapa (dossiê sobre a mesa do escritório) */
 #pcmundo .m4cb button.alt{background:var(--vc-madeira-2);color:var(--vc-claro);border-color:var(--vc-madeira-borda)}
 #pcmundo .m4cb button.alt:hover{background:var(--vc-madeira-3);color:var(--vc-claro)}
@@ -763,7 +792,7 @@ body.pcg-gav #pcgcard{left:calc((100vw - 520px) / 2);width:min(440px,calc(100vw 
 .pcg-bts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pcg-bts .pc4verde{font-size:16px;padding:10px 20px}
 .pcg-pula{background:none;border:0;color:var(--vc-claro-2,#D9C9A8);text-decoration:underline;font:600 14px var(--vc-f-texto);cursor:pointer;padding:6px}
-#pcganel{position:fixed;z-index:59;pointer-events:none;border:3px solid #FFD65A;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.28),0 0 18px 4px rgba(255,214,90,.8);animation:pcganel 1.2s ease-in-out infinite;transition:left .2s,top .2s,width .2s,height .2s}
+#pcganel{position:fixed;z-index:59;pointer-events:none;border:3px solid #FFD65A;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.28),0 0 18px 4px rgba(255,214,90,.8);animation:pcganel 1.2s ease-in-out infinite}
 @keyframes pcganel{50%{box-shadow:0 0 0 9999px rgba(0,0,0,.28),0 0 26px 10px rgba(255,214,90,.35)}}
 /* abertura e fim */
 .pcg-modal{max-width:560px}
@@ -794,7 +823,7 @@ body.pcg-gav #pcgcard{left:calc((100vw - 520px) / 2);width:min(440px,calc(100vw 
   #pcgcard, body.pcg-gav #pcgcard{left:8px;right:8px;width:auto;transform:none;bottom:8px;top:auto;padding:10px 14px}
   #pcgcard b{font-size:17px}#pcgcard p{font-size:13px;margin-bottom:6px}
   body.pcg-gav #pcgcard p{display:none}
-  body.pcg-tut #pcgaveta .pccorpo{padding-bottom:120px}
+  body.pcg-tut #pcgaveta .pccorpo{padding-bottom:180px!important}
   #pc4toasts, body:has(#pcgaveta:not([hidden])) #pc4toasts, body:has(#pcvila.cdvila:not([hidden])) #pc4toasts{left:8px;right:8px;transform:none;max-width:none;top:52px}
   .pc4toast{min-width:0;width:100%}
   body:not(.pcg-hudabre) #pc4hud [data-pc4w="surpresa"] .pc4ret-sur ~ .pc4ret-sur{display:none}
@@ -838,6 +867,68 @@ body.pcg #pcgaveta .pcchips button.cdnaofeito{display:none}
   .pcg-proxw{padding:0 10px 6px}
   .pcg-prox{padding:6px 12px}
   #pcvila .pcvcab .pcg-proxw{display:none}
+}
+
+/* [Etapa 13] quadro "Para o nível N": experiência + marco (88p) */
+#pc4hud .pcm-q{margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid rgba(226,178,74,.35)}
+#pc4hud .pc4w .pcm-i,#pcmarcoc .pcm-i{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;margin:0 0 4px;padding:6px 8px;border-radius:8px;font:600 13px/1.25 var(--vc-f-texto);cursor:pointer}
+#pc4hud .pc4w .pcm-i{background:rgba(0,0,0,.22);border:1px solid transparent;color:#FFF6E0;box-shadow:none}
+#pc4hud .pc4w .pcm-i:hover{border-color:var(--vc-milho,#E2B24A);filter:none}
+.pcm-i i{width:16px;height:16px;border-radius:50%;border:2px solid var(--vc-milho,#E2B24A);font:800 11px/13px var(--vc-f-texto);text-align:center;box-sizing:border-box}
+.pcm-i b{font-weight:800;white-space:nowrap;font-size:12.5px}
+#pc4hud .pc4w .pcm-i.ok{opacity:.8}
+.pcm-i.ok i{background:#5E9B3C;border-color:#5E9B3C;color:#fff}
+.pcm-i .pcm-c{display:none}
+#view .btns:has([data-pcplanta]){row-gap:8px;margin-bottom:8px}
+.pcm-merc{display:grid;gap:4px;justify-items:start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF0C9;border:1px solid var(--vc-latao,#B98A2F);color:#3B2513}
+.pcm-merc span{font-size:14px}
+.pcm-como{margin:4px 0 8px;font-size:13px;line-height:1.35}.pcm-como.ok{color:#2F6B1E;font-weight:700}
+@media (max-width:699px) and (orientation:portrait){
+  #pc4hud .pcm-q{margin-bottom:6px;padding-bottom:4px;display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}
+  #pc4hud .pcm-q .pc4ret-h{grid-column:1/-1;margin-bottom:2px}
+  #pc4hud .pcm-l{display:none}#pc4hud .pcm-i .pcm-c{display:inline}
+  #pc4hud .pc4w .pcm-i b{font-size:11.5px}
+  /* sobra embaixo: o último botão do painel sobe acima dos avisos */
+  #pcgaveta #view{padding-bottom:150px}
+  #pc4hud .pc4w .pcm-i{padding:2px 6px;min-height:30px;font-size:12px;margin:0;grid-template-columns:16px 1fr auto;gap:5px}
+}
+
+/* [Etapa 13 · visual] avisos em fila, barra de cima enxuta, título único (89p_pc_visual.js). Só com o guia ligado (body.pcg). */
+/* ---- avisos: a posição (left, bottom, max-width) vem do JS, calculada na parte livre da tela; o aviso não rouba clique do que está embaixo ---- */
+body.pcg #pc4toasts{width:max-content;gap:6px}
+body.pcg .pc4toast{pointer-events:none;box-sizing:border-box;min-width:0;width:auto;max-width:100%;overflow-wrap:anywhere;padding:9px 16px 9px 14px;font-size:15px}
+body.pcg .pc4toast:has(.cqtoast){max-width:100%}
+body.pcg .pc4toast button{pointer-events:auto}
+@media (max-width:700px){body.pcg .pc4toast{font-size:13.5px;padding:8px 12px 8px 10px}body.pcg .pc4toast button{min-height:36px}
+  body.pcg #pctopo [data-pclugar="escritorio"] span{display:none}
+  body.pcg.pcg-cmapa:not(.pcg-aperta) #pctopo > #pcmundob, body.pcg.pcg-ctrof:not(.pcg-aperta) #pctopo > #pc4trof{display:inline-flex!important}
+  body.pcg.pcg-ctrof:not(.pcg-mais) #pctopo > #pc4trof{font-size:0;gap:0;width:36px;padding:0;justify-content:center;overflow:visible}
+}
+@media (max-height:800px) and (min-width:701px){body.pcg .pc4toast{font-size:14px;line-height:1.28;padding:7px 14px 7px 12px}}
+/* ---- barra de cima ---- */
+body.pcg #pctopo .pcp{min-height:0;height:34px}
+body.pcg #pctopo #pc4trof .cqselo{top:-3px;right:-4px;min-width:18px;height:18px;line-height:18px;font-size:11px}
+@media (min-width:701px){
+  body.pcg #pctopo #pcgmais::before{content:"Mais"}
+  /* do nível 5 em diante tudo cabe na barra: o "⋯" não tem o que mostrar */
+  body.pcg:not(.pcg-menos) #pctopo #pcgmais{display:none}
+  /* níveis 1 a 4: dinheiro, diamante, dia, nível e o botão anunciado no nível; o resto em "Mais ⋯" */
+  body.pcg.pcg-menos:not(.pcg-mais) #pctopo > :is([data-pclugar="ajuda"],[data-pclugar="engrenagem"],#pc4somb){display:none}
+  body.pcg.pcg-menos:not(.pcg-mais):not(.pcg-l3) #pctopo > #pc4mostrar{display:none}
+}
+body.pcg #pctopo #pcgmais.pcg-chama{border-color:var(--vc-milho);color:var(--vc-milho);animation:pcgchama 1.2s ease-in-out 6}
+@keyframes pcgchama{50%{box-shadow:0 0 0 5px rgba(226,178,74,.35)}}
+/* ---- título do painel: um só (o da gaveta ou o da aba acesa) ---- */
+body.pcg #pcgaveta.pctitdup #view > h2:not(h2 ~ h2), body.pcg #pcgaveta.pctitdup #view > .fzl-painel > h2{display:none}
+body.pcg #pcgaveta.pctitdup #view{padding-top:6px}
+@media (prefers-reduced-motion:reduce){body.pcg #pctopo #pcgmais.pcg-chama{animation:none}}
+
+/* [Etapa 13] presente do dia no celular: 7 quadros numa linha se encavalavam; agora 4 por linha e o 7º (o grande) ocupa 2 */
+@media (max-width:699px){
+  .pc4ret-dias{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px}
+  .pc4ret-dias .pc4ret-dia{min-width:0;width:auto;padding:8px 3px;font-size:12px}
+  .pc4ret-dias .pc4ret-dia b{font-size:12px}
+  .pc4ret-dias .pc4ret-dia.grande{grid-column:span 2}
 }
 
 </style>
@@ -1461,7 +1552,7 @@ catchUp = function(){ if(!window.__pcPronto){ setTimeout(()=>catchUp(),0); retur
 // ---------- utilidades ----------
 const $ = i => document.getElementById(i);
 const fmt = n => Math.floor(n).toLocaleString('pt-BR');
-const money = n => 'R$ ' + (n>=1000?fmt(n):(Math.round(n*10)/10).toLocaleString('pt-BR'));
+const money = n => 'R$ ' + (n>=1000?fmt(n):(x => x.toLocaleString('pt-BR', {minimumFractionDigits: x%1 ? 2 : 0}))(Math.round(n*10)/10));
 function xpFor(L){ return L<=1?0:Math.round(60*Math.pow(L-1,2.6)*(1+Math.max(0,L-12)*.35)*Math.pow(1.25,Math.max(0,L-25))) }
 function level(){ let L=1; while(L<60 && xpFor(L+1)<=S.xp) L++; return L }
 const siloUsed = () => Object.values(S.silo).reduce((a,b)=>a+b,0);
@@ -6676,7 +6767,7 @@ function pcAreaPainel(){ const id=PC.area||'horta', a=areaById(id), d=AREA[id];
   ${a.prob?pcProbHtml(a):''}
   <div class="pcest">${['arada','brotando','crescendo','pronta'].map(k=>`<span class="e-${k}">${{arada:'Terra arada',brotando:'Brotando',crescendo:'Crescendo',pronta:'Pronta'}[k]}: <b>${cont[k]}</b></span>`).join('')}</div>
   <div class="pcgrid">${a.parc.map((p,j)=>`<span data-pcparc="${j}" class="pp ${p.open?'e-'+estagio(p):j<a.lim?'fech':'fora'}" title="${p.c?C[p.c].n:''}" style="${p.c?`--cc:${C[p.c].col}`:''}"></span>`).join('')}</div>
-  <p>${I.pl.length?`Plantado: ${[...new Set(I.pl.map(p=>C[p.c].n))].join(', ')}. ${I.pr.length?`<b>${I.pr.length} prontas.</b>`:`Falta ${dur(I.falta*1000/((typeof growth==='function')?1:1))} para a próxima.`} Rende cerca de ${fmt(Math.round(rende))} produtos.`:'Nada plantado.'}</p>
+  <p>${I.pl.length?`Plantado: ${[...new Set(I.pl.map(p=>C[p.c].n))].join(', ')}. ${I.pr.length?`<b>${I.pr.length} ${I.pr.length===1?'pronta':'prontas'}.</b>`:`Falta ${dur(I.falta*1000/((typeof growth==='function')?1:1))} para a próxima.`} Rende cerca de ${fmt(Math.round(rende))} produtos.`:'Nada plantado.'}</p>
   <div class="row"><div><h3>Cultura da área</h3><div class="muted">${mao?'Na Horta e na Estufa você planta e colhe na hora, com a mão.':'Nas áreas grandes a ordem é feita pela equipe e pelas máquinas, com o tempo (ou por você, 1 parcela a cada 2 s).'}</div></div>
    <select data-pcsem="${id}">${cs.map(k=>`<option value="${k}" ${k===sel?'selected':''}>${C[k].n} · semente ${money(C[k].seed)}</option>`).join('')}</select></div>
   <p class="muted">Custo por parcela: ${money(ins)} (semente e insumos).${a.ord?` Ordem em andamento: <b>${a.ord==='plantar'?'plantar':'colher'}</b>.`:''}</p>
@@ -6801,10 +6892,10 @@ const MARCO = {
     if(N<25) return {k:'azul', n:7, t:'fechar 7 dias no azul'};
     return {k:'reserva', n:3, t:'guardar caixa para 3 dias de custo'} }
 };
-const obraSig = () => Object.values(S.obras?.lv||{}).reduce((a,b)=>a+b,0) + Object.values(S.mach||{}).reduce((a,b)=>a+b,0) + Object.values(S.regions||{}).filter(r=>r.st==='open').length + (S.gar||0) + S.areas.list.reduce((a,x)=>a+(x.amp||0),0);
+const obraSig = () => Object.values(S.obras?.lv||{}).reduce((a,b)=>a+b,0) + Object.values(S.mach||{}).reduce((a,b)=>a+b,0) + Object.values(S.regions||{}).filter(r=>r.st==='open').length + (S.gar||0) + S.areas.list.reduce((a,x)=>a+(x.amp||0),0) + (S.pc4?.obrasN?.n||0);   /* obrasN: lotes construídos na fazenda e na Vila (88p, Etapa 13) */
 function marcoIni(){ S.marco={lv:S.lvl, h0:S.st.harv||0, o0:obraSig(), comp:{}, azul:0, folha:0} }
 let _mcK='', _mcV=null;
-function marcoEstado(){ const kk=S.t+'|'+S.lvl+'|'+(S.st.harv||0)+'|'+Math.round(S.cash); if(kk===_mcK && _mcV) return _mcV; _mcK=kk; return _mcV=marcoCalc() }
+function marcoEstado(){ const kk=S.t+'|'+S.lvl+'|'+(S.st.harv||0)+'|'+Math.round(S.cash)+'|'+(S.pc4?.obrasN?.n||0)+'|'+Object.keys(S.marco?.comp||{}).length; if(kk===_mcK && _mcV) return _mcV; _mcK=kk; return _mcV=marcoCalc() }
 function marcoCalc(){ const N=S.lvl, m=S.marco; if(!m || m.lv!==N) marcoIni(); const M=S.marco;
   if(N<MARCO.desde) return {ok:true, N, itens:[]};
   const pq=MARCO.prod(N), pv=Math.max(0,(S.st.harv||0)-M.h0), oq=MARCO.obra(N), ov=Math.max(0,obraSig()-M.o0), g=MARCO.gestao(N);
@@ -7021,6 +7112,25 @@ const ARTE4 = (()=>{
         const rr=Math.hypot(x-n/2,y-n/2)/(n/2), fall=rr<.8?1:Math.max(0,(1-rr)/.2); p[i+3]=Math.round(255*Math.max(0,Math.min(1,(dist-34)/46))*fall) }
       g.putImageData(d,0,0); return _sp[ch]=cv }
     catch(e){ return _sp[ch]=redondo(nome,.45) } }
+  /* [Etapa 13] caminhão do galpão. Antes passava pela máscara oval dos bichos, que apagava o alto da carroceria (justo a carga), e não olhava
+     o silo. Agora: contorno do caminhão inteiro (sem apagar a carga) e carroceria vazia quando não há produto no silo nem carga na estrada.
+     Pontos na foto de 640 px: c = contorno do veículo; t = o que sai (carga); v = fundo da carroceria vazia; l = tábua de dentro. */
+  const CAMI = {1:{c:[68,82,82,38,200,2,290,14,424,44,424,68,480,76,492,90,512,90,512,125,518,160,528,222,470,270,390,280,370,312,330,314,300,290,290,235,200,215,190,255,150,255,128,215,86,198,88,180,100,165,72,140],
+      t:[60,81,60,0,430,0,430,43,281,74,281,138,170,112], v:[[70,82,210,52,281,71,281,138,170,112]], l:[[210,52,281,71,281,96,210,75]]},
+    2:{c:[68,28,140,6,205,2,430,50,430,74,480,82,518,92,518,150,522,225,500,285,380,300,350,318,315,305,300,240,225,240,210,265,170,255,120,240,105,215,75,198,72,150],
+      t:[60,82,60,0,434,0,434,47,285,80,285,128], v:[[70,82,213,48,285,66,285,128]], l:[[213,48,285,66,285,92,213,72]]},
+    3:{c:[50,16,123,3,275,46,300,52,440,86,478,76,505,100,545,120,550,225,540,245,450,275,410,260,330,240,280,215,210,195,120,162,68,140,55,110],
+      v:[[60,19,123,9,262,46,201,58],[234,73,298,58,420,90,404,97,400,106,375,109]], l:[[123,9,262,46,250,49,123,17],[298,58,420,90,406,94,298,66]]},
+    4:{c:[70,30,140,6,205,2,405,38,420,60,480,80,512,85,525,165,526,235,500,285,370,300,350,318,315,310,290,270,200,260,165,262,130,235,115,215,90,205,92,170,72,150],
+      v:[[84,33,136,21,165,27,302,58,280,67,272,79]], l:[[136,21,165,27,302,58,290,62,136,30]]}};
+  A.temCarga = () => Object.entries(S.silo||{}).some(([k,q])=>q>=1 && !C[k]?.gado) || !!S.ship?.length;
+  function caminhao(n, cheio){ const ch='cam|'+n+(cheio?1:0); if(_sp[ch]) return _sp[ch]; const im=PC4.img('iso_caminhao_n'+n), sb=im&&semBase('iso_caminhao_n'+n); if(!sb) return null;
+    const W=sb.width, H=sb.height, e=W/640, cv=document.createElement('canvas'), D=CAMI[n]; cv.width=W; cv.height=H; const g=cv.getContext('2d'); cv.src=im.src;
+    const cam=p=>{ g.beginPath(); for(let i=0;i<p.length;i+=2) g.lineTo(p[i]*e, p[i+1]*e); g.closePath() };
+    g.drawImage(sb,0,0); g.save(); cam(D.c); g.clip(); g.drawImage(im,0,0,W,H); g.restore();
+    if(!cheio){ if(D.t){ g.globalCompositeOperation='destination-out'; cam(D.t); g.fill(); g.globalCompositeOperation='source-over' }
+      for(const p of D.v){ cam(p); g.fillStyle='#2b211a'; g.fill() } for(const p of D.l){ cam(p); g.fillStyle='#6d5a45'; g.fill() } }
+    return _sp[ch]=cv }
   /* bicho sem o quadradinho de grama da arte: máscara oval que some com a terra das bordas (sem ler pixels: funciona até em arquivo local) */
   function semBase(nm){ const ch='sb|'+nm; if(_sp[ch]) return _sp[ch]; const im=PC4.img(nm); if(!im) return null;
     const W=320, H=Math.round(320*im.height/im.width), cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d'); g.drawImage(im,0,0,W,H);
@@ -7297,13 +7407,15 @@ const ARTE4 = (()=>{
     for(const d of AREAS){ const a=pcArea(d); if(!(a?.open && a.ord && d.tipo==='lavoura')) continue; const im=isoMaq(a.ord==='colher'?'colhe':'trator'); if(!im) continue;
       const q=posMaq(d,a,t); spr(im, q.x, q.y+14, a.ord==='colher'? 108 : 86, null, !q.ida) }
     // caminhão parado ao lado do galpão quando há frota
-    const nf=S.fleet?.length||0; if(nf>0){ const n=nf>=6?4:nf>=4?3:nf>=2?2:1; let im=null; for(let j=n;j>=1&&!im;j--) im=semBase('iso_caminhao_n'+j); if(im) spr(im, 1560, 690, 110, null, true) }
+    const nf=S.fleet?.length||0; if(nf>0){ const n=nf>=6?4:nf>=4?3:nf>=2?2:1; let im=null; const ch=ov?.__cheio ?? A.temCarga(); for(let j=n;j>=1&&!im;j--) im=caminhao(j, ch); if(im) spr(im, 1560, 692, 124, null, true) }
     // enfeites comprados e ganhos, perto da sede
     if(ativo || ov?.__enf){ const E=(window.pc4Enfeites?.()||[]).slice(0, VAGAS_ENF.length);
       E.forEach((e,i)=>{ const tp=tipoEnf(e), im=PC4.img('iso_enf_'+tp), [x,y]=VAGAS_ENF[i]; if(im) spr(im, x, y, LARG_ENF[tp]||50, null, false); else add(y, c=>{ const [sx,sy]=P(x,y); enfVetor(c, tp, sx, sy, z*1.1, e.cor) }) }) }
     // porteira: placa com o nome da fazenda e uma bandeira por troféu
-    const pt=PCPOS.porteira; if(pt){ const nomeF=(window.pc4Nome?.()||'Fazenda do Vale'), px=560, py=948;
-      add(py, c=>{ const [sx,sy]=P(px,py), k2=Math.max(.75,z*1.15); c.save(); c.translate(sx,sy); c.scale(k2,k2); c.font='bold 15px Georgia,serif'; const w=Math.min(220,c.measureText(nomeF).width+22);
+    const pt=PCPOS.porteira; if(pt){ const nomeF=(window.pc4Nome?.()||'Fazenda do Vale'), px=560, py=948, pl=ativo&&window.pc4Placas?.ligado?.()? window.pc4Placas : null;
+      /* [Etapa 13] com o guia, a placa encosta pela direita antes do lote da Oficina (x 612) e guarda a caixa para as plaquinhas desviarem */
+      add(py, c=>{ const k2=Math.max(.75,z*1.15); c.save(); c.font='bold 15px Georgia,serif'; const w=Math.min(220,c.measureText(nomeF).width+22); const [sx,sy]= pl? P(612-w*k2/2/z,py) : P(px,py);
+        if(pl) pl.sinal={x0:sx-w/2*k2, x1:sx+w/2*k2, y0:sy-52*k2, y1:sy-26*k2}; c.translate(sx,sy); c.scale(k2,k2);
         c.fillStyle='#4a321d'; c.fillRect(-w/2+6,-30,4,30); c.fillRect(w/2-10,-30,4,30); c.fillStyle='#8b5a2b'; c.beginPath(); c.roundRect(-w/2,-52,w,26,6); c.fill(); c.strokeStyle='#5a3a1e'; c.lineWidth=2; c.stroke();
         c.fillStyle='#fff6dc'; c.textAlign='center'; c.fillText(nomeF.length>26? nomeF.slice(0,25)+'…' : nomeF, 0, -34); c.restore() });
       const T=(window.pc4ConqTrofeus?.()||[]).slice(0,8), ib=PC4.img('iso_enf_bandeira');
@@ -7329,7 +7441,7 @@ const ARTE4 = (()=>{
     const lamps=pintaBase(gb, faixa, ov); esfuma(gb, B, esc); pintaChao(g, cam, W, H, B);
     for(const it of itens(cam, faixa, {...ov, __enf:1}, lamps, false, 0)) if(it.fn) it.fn(g) }
   /* assinatura do estado: o laço de 71 só redesenha quando ela muda (ou quando há animação) */
-  A.sig = () => { try{ return [pcW,pcH,chaveBase(),AREAS.map(d=>areaSig(d,pcArea(d))).join('/'),S.gado?.h?.length||0,S.fleet?.length||0,Math.round(A.noite()*20),pcHover?.k||'',
+  A.sig = () => { try{ return [pcW,pcH,chaveBase(),AREAS.map(d=>areaSig(d,pcArea(d))).join('/'),S.gado?.h?.length||0,S.fleet?.length||0,A.temCarga()?1:0,Math.round(A.noite()*20),pcHover?.k||'',
     (window.pc4Enfeites?.()||[]).length,(window.pc4ConqTrofeus?.()||[]).length,window.pc4Estudos?.marcosVisuais?.()?.total||0,window.pc4Nome?.()||'',
     S.obras?.q && agora()>=S.obras.q.end?1:0, S.lvl, (window.PC4_IMGS||[]).filter(n=>n.startsWith('iso_')&&PC4.img(n)).length].join('|') }catch(e){ return String(Math.random()) } };
   /* ---- desenho da tela (substitui pcDesenha de 71) ---- */
@@ -7354,6 +7466,9 @@ const ARTE4 = (()=>{
     /* realce de aviso no prédio: brilho no próprio sprite (em spr) */
     desenhaNoite(c, CAM, pcW, pcH, A.noite(), faixa, _lamp);
     /* ---- rótulos: plaquinhas pequenas; nada cobre nada (as caixas já ocupadas empurram as próximas) ---- */
+    /* [Etapa 13] com o guia ligado as plaquinhas são as do 89p (só as que importam no nível, sem encavalar, selo com cadeado) */
+    if(window.pc4Placas?.ligado?.()) _rot=window.pc4Placas.desenha(c, {P, rects:_rects, madeira, tier:A.tier, lote, curto:CURTO});
+    else {
     const ocup=[]; const bate=b=>ocup.some(q=>b.x0<q.x1&&b.x1>q.x0&&b.y0<q.y1&&b.y1>q.y0); const res=pcReserva();
     // áreas: nome + situação numa plaquinha no canto de cima do talhão
     for(const d of AREAS){ const a=pcArea(d), m=d.mapa, on=a?.open; const I=on&&d.tipo!=='pasto'? pcAreaInfo(a) : null, hv=pcHover?.k==='a:'+d.id;
@@ -7378,7 +7493,7 @@ const ARTE4 = (()=>{
       for(let i=1;i<=10 && !ok;i++){ for(const dy of [i*7, -i*7]){ if(!bate(box(y+dy))){ yy=y+dy; ok=true; break } } }
       ocup.push(box(yy)); ROT_.push({k, x, y:yy, w, nome, Lg, nv, hv}) }
     _rot=ROT_.map(o=>({k:o.k, x:o.x, y:o.y, w:o.w, h:22}));
-    for(const o of ROT_) placaPredio(c, c, o.x, o.y, o.nome, o.Lg.tecla, o.hv? o.nv : 0, o.hv);
+    for(const o of ROT_) placaPredio(c, c, o.x, o.y, o.nome, o.Lg.tecla, o.hv? o.nv : 0, o.hv); }
     // obra pronta para buscar (aviso no galpão)
     if(S.obras?.q && agora()>=S.obras.q.end){ const r=_rects.find(q=>q.k==='galpao_silos'); if(r){ const x=r.x+r.w*.85, y=r.y+r.h*.15; c.fillStyle='#3d8bfd'; c.beginPath(); c.arc(x,y,13,0,7); c.fill(); c.strokeStyle='#fff'; c.lineWidth=2; c.stroke(); c.fillStyle='#fff'; c.font='bold 17px system-ui'; c.textAlign='center'; c.fillText('!',x,y+6); c.textAlign='start' } }
     c.restore(); A.mini(); if(_anim) pcSujo=true };
@@ -7444,7 +7559,11 @@ try{ pcTam(); pcSujo=true }catch(e){}
 const CIDADE = (()=>{
   /* limiares (R$ vendidos no total). Calibrados pela soma de vendas do robô médio (robo/cal/FIN, TOTALL.vendas+contratos ≈ R$ 6 a 20 mi
      no dia 30, crescendo rápido): estágio 2 no 1º dia, 3 por volta do 3º, 4 por volta do 12º, 5 perto do 21º dia. */
-  const LIM = [0, 0, 1000, 30000, 350000, 2000000];
+  /* [Etapa 13] escada nova: cada estágio pede 6 a 8 vezes o anterior. Era 1 mil, 30 mil, 350 mil, 2 mi: o 1º sai em 5 a 11 min (fica igual, é a primeira festa do novato) e o 2º pedia 30 vezes mais.
+     Novato simulado vende ~R$ 120/min no nível 3 e ~R$ 550/min no 8; pela curva medida, o 3 cai perto de 30 min e o 4 perto de 1h30 de jogo ativo.
+     O prêmio de +2% no preço NÃO veio junto: segue nas marcas antigas (PRECO_EM), então ninguém ganha mais dinheiro do que antes. */
+  const LIM = [0, 0, 1000, 8000, 50000, 300000];
+  const PRECO_EM = [1000, 30000, 350000, 2000000];
   const EST = [null,
     {n:'Vila de terra', novos:[]},
     {n:'Vila com praça', novos:['Praça com coreto','Feira coberta','Ruas calçadas'], quem:'rest', fala:'Agora tem salada fresca todo dia no restaurante. Obrigada!'},
@@ -7465,8 +7584,11 @@ const CIDADE = (()=>{
   const nomes = ['Mercado','Feira e eventos','Lojas','Negócios','Fazendas nas cidades','Profissões'];
   const st = () => PC4.estado('cidade', ()=>{ const s0=+S.st?.sold||0; const o={v:s0, ult:s0, e:1}; o.e=estDe(o.v); return o });
   function estDe(v){ let e=1; for(let k=2;k<=5;k++) if(v>=LIM[k]) e=k; return e }
-  const estagio = () => estDe(st().v);
-  function progresso(){ const C=st(), e=estDe(C.v); if(e>=5) return {estagio:5, v:C.v, prox:null, falta:0, f:1};
+  /* a cidade nunca regride: quem já tinha chegado a um estágio (C.e, no save) fica nele mesmo que a marca tenha subido */
+  const estagio = () => Math.max(estDe(st().v), Math.min(5, st().e||1));
+  const nPreco = () => Math.min(estagio()-1, PRECO_EM.filter(x=>st().v>=x).length);
+  const precoTxt = () => { const n=nPreco(), px=Math.max(PRECO_EM[n]||0, LIM[n+2]||0); return `Preço de venda da cidade: +${2*n}%`+(n<4? `; sobe mais 2% ao chegar a ${fmtR(px)} vendidos` : ' (máximo)') };
+  function progresso(){ const C=st(), e=estagio(); if(e>=5) return {estagio:5, v:C.v, prox:null, falta:0, f:1};
     const a=LIM[e], b=LIM[e+1]; return {estagio:e, v:C.v, prox:b, falta:Math.max(0,b-C.v), f:Math.max(0,Math.min(1,(C.v-a)/(b-a)))} }
   /* soma as vendas novas (diferença de S.st.sold) e festeja estágio novo */
   function confere(){ if(!S?.st) return; const C=st(), sold=+S.st.sold||0; if(sold>C.ult) C.v+=sold-C.ult; C.ult=sold;
@@ -7481,7 +7603,7 @@ const CIDADE = (()=>{
     const outros=['merc','rest','doce','lati','empo'].filter(k=>k!==E.quem && BUY?.[k]).slice(0,2).map(k=>BUY[k].n);
     const falas=[[q?.n||'Moradores', E.fala], [outros[0]||'Moradores', 'Obrigado por abastecer a nossa cidade!'], [outros[1]||'Prefeitura', `Hoje é festa: a cidade virou ${E.n.toLowerCase()}!`]];
     const extra=`${placa()}<ul class="cdfalas">${falas.map(([n,f])=>`<li><b>${n}</b><span>“${f}”</span></li>`).join('')}</ul>
-      <p class="cdnovos"><b>Prédios novos:</b> ${E.novos.join(', ')}.<br><b>Prêmio da cidade:</b> +2% no preço de venda (total +${2*(e-1)}%).</p>`;
+      <p class="cdnovos"><b>Prédios novos:</b> ${E.novos.join(', ')}.<br>${precoTxt()}.</p>`;
     ARTE4.mostra(()=>PC4.modal(ARTE4.antesDepoisHtml(`Festa de inauguração!`, `A Vila do Mercado chegou ao estágio ${e} de 5: ${E.n}`,
       `<img src="${PC4.imgUrl(fundoVila(e-1))}" alt="">`, `<img src="${PC4.imgUrl(fundoVila(e))}" alt="">`, '', extra), {fogos:true, som:'nivel', classe:'artemodal cdfesta'})) }
   function barraHtml(){ const P=progresso(); return P.estagio>=5? PC4.barra(1, 'Cidade completa: a maior do vale!') : PC4.barra(P.f, `faltam ${fmtR(P.falta)} em vendas para a cidade crescer`) }
@@ -7526,7 +7648,7 @@ const CIDADE = (()=>{
       <div class="pcvcab"><div class="cdtit"><b>Vila do Mercado</b><small>Estágio ${e} de 5 · ${E.n}</small></div><button data-pcvilasai="1">← Voltar à fazenda</button></div>
       ${PRED.map(loteHtml).join('')}
       <div class="cdcentro">${placa()}</div>
-      <div class="cdrodape"><div class="cdbar">${barraHtml()}</div><small>Construa os prédios nos lotes. A cidade cresce com tudo o que você vende: cada estágio dá festa e +2% no preço.</small></div>`;
+      <div class="cdrodape"><div class="cdbar">${barraHtml()}</div><small>Construa os prédios nos lotes. A cidade cresce com tudo o que você vende. ${precoTxt()}.</small></div>`;
     luzes(v) }
   /* luzes por cima da foto: à noite (relógio do jogo) em todos os estágios; nos estágios 4 e 5 as ruas acendem */
   function luzes(v){ const cv=v.querySelector('.cdluz'); if(!cv || window.PC_SEM_TELA) return; const n=typeof ARTE4!=='undefined'? ARTE4.noite() : 0, e=+v.dataset.est;
@@ -7541,11 +7663,11 @@ const CIDADE = (()=>{
   /* widget sempre à vista na coluna direita */
   PC4.widget('cidade', 40, ()=>{ const P=progresso(); return `<div class="cdw"><b>Cidade · estágio ${P.estagio} de 5</b>${barraHtml()}<button data-pc4vai="vila">Ver a cidade</button></div>` });
   /* +2% no preço de venda por estágio acima do 1º (vale para quem soma PC4.bonus('preco')) */
-  PC4.bonusFonte(t => t==='preco'? {perm:.02*(estagio()-1)} : null);
+  PC4.bonusFonte(t => t==='preco'? {perm:.02*nPreco()} : null);
   PC4.on('vendeu', confere);
   let _seg=0;
   PC4.on('segundo', ()=>{ confere(); obraFim(); if(PC.vila && ob().obra && !window.PC_SEM_TELA){ const l=document.querySelector('#pcvila .cdobra'), p=PRED.find(q=>q.i===ob().obra.i); if(l && p) l.outerHTML=loteHtml(p) } if(PC.vila && !window.PC_SEM_TELA){ if(!(++_seg%30)){ const v=document.getElementById('pcvila'); v && luzes(v) } const b=document.querySelector('#pcvila .cdbar'); if(b){ const h=barraHtml(); if(b._h!==h){ b._h=h; b.innerHTML=h } } } });
-  return {estagio, progresso, confere, vila, LIM, EST, obras:{feito, constroi, acelera, proxLote, estado:ob, OBRA_S, custoDiam}} })();
+  return {estagio, progresso, confere, vila, LIM, PRECO_EM, nPreco, EST, obras:{feito, constroi, acelera, proxLote, estado:ob, OBRA_S, custoDiam}} })();
 window.pc4Cidade = {estagio:()=>CIDADE.estagio(), progresso:()=>CIDADE.progresso(), obras:CIDADE.obras};
 pcVila = function(on){ return CIDADE.vila(on) };
 try{ window.pcVila = pcVila }catch(e){}   // o jogo roda dentro de um bloco: a cópia global (usada por testes de fora) também passa a ser a nova
@@ -7638,7 +7760,8 @@ function visitaRecebe(){ const r=R(), v=r.vis; if(!v) return false; r.vis=null; 
   PC4.som(p.t==='gema'?'diamante':'moeda'); PC4.redesenhaHud(); return true }
 /* encomenda relâmpago: entra no quadro de encomendas do jogo (Vila do Mercado), prazo curto e paga bem mais */
 function relampagoNovo(){ if(!S.mk?.ord || typeof newOrder!=='function') return; if(S.mk.ord.some(o=>o.rel)) return;
-  let o; try{ o=newOrder() }catch(e){ return } if(!o || !C[o.k]) return;
+  /* [Etapa 13] só pede o que dá tempo de plantar e colher nos 4 min (ou o que já está no silo) */
+  let o; for(let i=0;i<12;i++){ try{ o=newOrder() }catch(e){ return } if(!o || !C[o.k]) return; if((C[o.k].t||0)<=150 || (S.silo[o.k]||0)>=o.q) break }
   o.q=Math.max(5, Math.round(o.q*.6)); o.pay=Math.round(o.q*C[o.k].base*2.2); o.xp=Math.round(o.xp*1.2); o.end=S.t+240; o.rel=1; o.relAte=agora()+240e3;
   S.mk.ord.push(o); aviso(`<b>Encomenda relâmpago!</b> ${BUY[o.b].n} quer ${o.q} de ${esc(C[o.k].n.toLowerCase())} em 4 min e paga ${money(o.pay)}.`, {som:'aviso', ms:6000}) }
 const _deliverR = deliver;
@@ -7656,7 +7779,7 @@ PC4.on('colheuArea', d=>{ if(!tocou() && !window.PC4_COMBO_SEMPRE) return; const
   if(v){ PC4.som('combo_'+(n-1)); PC4.numero(x+40, y-50, `Combo x${n}! +${money(v)}`, '#ffd34d') } else PC4.som('colher') });
 PC4.on('vendeu', d=>{ if(!tocou()) return; const [x,y]=ponto(); PC4.moedas(x, y, Math.min(14, 4+Math.round(Math.log10(1+d.valor)*2))); PC4.numero(x, y-20, '+'+money(d.valor)); PC4.som('moeda') });
 PC4.on('nivel', d=>{ if(window._catching) return; PC4.som('nivel'); PC4.fogos();
-  aviso(`<b>Nível ${d.para}!</b> A fazenda cresceu. Veja o que abriu no marco do topo.`, {brilho:true, ms:5000}) });
+  aviso(`<b>Nível ${d.para}!</b> ${window.pc4Marcos?.on()? window.pc4Marcos.resumo(d.para) : 'A fazenda cresceu. Veja o que abriu no marco do topo.'}`, {brilho:true, ms:5000}) });
 PC4.on('obraPronta', d=>{ if(window._catching) return; PC4.som('obra_pronta'); aviso(`<b>Obra pronta:</b> ${esc(BUILD[d.k]?.n||'construção')} nível ${d.nivel}.`, {brilho:true}); _sigOb=sigObra() });
 const sigObra = () => Object.values(S.regions||{}).filter(r=>r.st==='open').length + Object.values(S.mach||{}).reduce((a,b)=>a+b,0) + Object.values(S.obras?.lv||{}).reduce((a,b)=>a+b,0);
 let _sigOb=null, _gem=null;
@@ -7708,20 +7831,20 @@ function itemObra(){ const now=agora(), r=R(), es=[];
 function itemMeta(){ const out=[];
   for(const g of S.daily?.goals||[]){ if(g.claimed) continue; const txt=g.t.replace('%n',fmt(g.n)).replace('%m',money(g.n)), f=g.prog/g.n;
     out.push({tipo:'meta', t:'Meta do dia: '+txt.charAt(0).toLowerCase()+txt.slice(1), s: f>=1? 'pronta · pegue o prêmio' : (g.type==='sell'? `${money(g.prog)} de ${money(g.n)}` : `${fmt(g.prog)} de ${fmt(g.n)}`), f, vai:'casa_sede|0', pronto:f>=1}) }
-  try{ const m=marcoEstado(); for(const it of m.itens){ if(it.ok) continue; const f=it.n? it.v/it.n : 0, lg=it.lugar==='areas'? 'a:horta' : it.lugar+'|0';
+  if(!window.pc4Marcos?.on()) try{ const m=marcoEstado(); for(const it of m.itens){ if(it.ok) continue;   /* [Etapa 13] com o guia, o marco tem o seu quadro (88p) */ const f=it.n? it.v/it.n : 0, lg=it.lugar==='areas'? 'a:horta' : it.lugar+'|0';
     out.push({tipo:'meta', t:`Marco do nível ${m.N}: ${it.t}`, s: it.k==='obra'? `${it.v} de ${it.n}` : `${fmt(Math.min(it.v,it.n))} de ${fmt(it.n)}`, f, vai:lg}) } }catch(e){}
   if(!out.length) return null; out.sort((a,b)=>(b.pronto?2:b.f)-(a.pronto?2:a.f)); return out[0] }
 function itemBau(){ const r=R(); return {tipo:'bau', t:'Baú da safra', s:`${r.nb} de ${RET.bauN} parcelas colhidas`, f:r.nb/RET.bauN, vai:'a:horta'} }
 function itemEncomenda(){ const o=(S.mk?.ord||[]).slice().sort((a,b)=>(b.rel?1:0)-(a.rel?1:0))[0]; if(!o||!C[o.k]) return null; const tem=S.silo[o.k]||0;
-  return {tipo:'meta', t:`${o.rel?'Relâmpago':'Encomenda'}: ${o.q} de ${C[o.k].n.toLowerCase()}`, s:`tem ${fmt(Math.min(tem,o.q))} de ${fmt(o.q)} · ${PC4.tempo((o.end-S.t)*1000)}`, f:tem/o.q, vai:'vila_mercado|0', pronto:tem>=o.q} }
+  return {tipo:'meta', t:`${o.rel?'Relâmpago':'Encomenda'}: ${o.q} de ${C[o.k].n.toLowerCase()}`, s:`${tem<o.q && !C[o.k].animal? `plante ${C[o.k].n.toLowerCase()} · `:''}tem ${fmt(Math.min(tem,o.q))} de ${fmt(o.q)} · ${PC4.tempo((o.end-S.t)*1000)}`, f:tem/o.q, vai:'vila_mercado|0', pronto:tem>=o.q} }
 function quasePronto(){ if(!S?.areas) return []; const lista=[itemColheita(), window.pc4LoteItem?.() || itemObra(), itemMeta()];
   const extra=[itemEncomenda(), itemBau()].filter(Boolean);
   for(let i=0;i<lista.length;i++) if(!lista[i]) lista[i]=extra.shift()||null;
-  return lista.filter(Boolean).slice(0,3) }
+  const L3=lista.filter(Boolean).slice(0,3); return window.pc4Marcos? window.pc4Marcos.lista(L3) : L3 }
 window.pc4Proximo = () => quasePronto()[0] || null;
 const COR = {colheita:'#7fd36b', obra:'#ffb347', meta:'#5bc0ff', bau:'#ffd34d'};
 PC4.widget('faltapouco', 10, ()=>{ const L=quasePronto(); if(!L.length) return '';
-  return `<div class="pc4ret-h">Falta pouco</div>` + L.map(it=>`<button class="pc4ret-i${it.pronto?' ok':''}" data-pc4vai="${it.vai}" style="--c:${COR[it.tipo]}"><b>${esc(it.t)}</b><small>${esc(it.s)}</small>${PC4.barra(it.f)}</button>`).join('') });
+  return (window.pc4Marcos?.quadro()||'') + `<div class="pc4ret-h">Falta pouco</div>` + L.map(it=>`<button class="pc4ret-i${it.pronto?' ok':''}" data-pc4vai="${it.vai}"${it.reg?` data-mreg="${it.reg}"`:''}${it.plan?` data-mplan="${it.plan}"`:''} style="--c:${COR[it.tipo]}"><b>${esc(it.t)}</b><small>${esc(it.s)}</small>${PC4.barra(it.f)}</button>`).join('') });
 /* surpresas na coluna: visitante com presente e encomenda relâmpago com relógio */
 PC4.widget('surpresa', 11, ()=>{ const r=R(), s=[];
   if(r.vis) s.push(`<div class="pc4ret-sur"><b>${esc(r.vis.quem)}</b> trouxe um presente: ${esc(presTxt(r.vis.pres))}.<button class="pc4ret-b" data-pc4ret="visita">Receber presente</button><small>vai embora em ${PC4.tempo(r.vis.ate-agora())}</small></div>`);
@@ -7763,10 +7886,19 @@ dailyCheck = function(){ const d0=S.daily?.date, antes=S.streak? {n:S.streak.n, 
 /* a 1ª checagem do dia roda antes deste arquivo (ao carregar): usa a cópia guardada da sequência */
 { const r=R(); if(r.sq && S.daily && r.sq.d!==S.daily.date && S.streak?.n===1) protege(r.sq); }
 const presPronto = () => S.streak && S.daily && S.streak.claimed!==S.daily.date;
-function premioTxt(x){ return x.g? `${x.g} diamantes` : money(x.c*100*level()) }
-function presenteTela(){ if(!presPronto()) return; const r=R(), n=S.streak.n, i=(n-1)%7, prot=r.prot!==semana(S.daily.date);
-  const dias=STREAK.map((x,j)=>`<div class="pc4ret-dia${j<i?' feito':''}${j===i?' hoje':''}${x.chest?' grande':''}"><small>Dia ${j+1}</small><b>${premioTxt(x)}</b>${x.chest?'<small>+ baú de sementes</small>':''}</div>`).join('');
-  PC4.modal(`<div class="pc4ret-pres"><h2>Presente do dia</h2><p>Você voltou ${n===1?'hoje':`${n} dias seguidos`}. Cada dia o presente cresce; o 7º dia é o grande.</p>
+/* [Etapa 13] o valor em dinheiro usa o nível: subia sozinho enquanto o presente esperava. Agora fica o nível do dia em que ele apareceu
+   (R().presNv), nas três telas (cartão, janela e Metas do dia) e no pagamento. */
+function presNv(){ const r=R(), d=S.daily?.date; if(!r.presNv || r.presNv.d!==d) r.presNv={d, n:level()}; return r.presNv.n }
+const comNv = (n, f) => { const l=level; level=()=>n; try{ return f() } finally{ level=l } };
+{ const _claimP=claimStreak; claimStreak=function(){ if(!presPronto()) return _claimP.apply(this, arguments); return comNv(presNv(), ()=>_claimP.apply(this, arguments)) };
+  const _vMetasP=vMetas; vMetas=function(){ const h=_vMetasP.apply(this, arguments); if(!presPronto()) return h; const re=/<div class="streak">[\s\S]*?<\/div><button data-streak/, m=comNv(presNv(), ()=>_vMetasP.apply(this, arguments)).match(re); return m? h.replace(re, ()=>m[0]) : h } }
+PC4.on('segundo', ()=>{ if(S.daily) presNv() });   /* congela logo que o dia vira, mesmo que o cartão ainda não esteja na tela */
+/* o que mostrar: n = dia da sequência, x = prêmio, txt = valor que será pago */
+function presenteInfo(){ if(!S.streak || !S.daily) return null; const n=S.streak.n||1, x=STREAK[(n-1)%7]; return {n, x, pronto:presPronto(), txt:premioTxt(x)} }
+function premioTxt(x){ return x.g? `${x.g} diamantes` : money(x.c*100*presNv()) }
+function presenteTela(){ dailyCheck(); if(!presPronto()) return; const r=R(), n=S.streak.n, i=(n-1)%7, prot=r.prot!==semana(S.daily.date);
+  const dias=STREAK.map((x,j)=>`<div class="pc4ret-dia${j<i?' feito':''}${j===i?' hoje':''}${x.chest?' grande':''}"><small>Dia ${n-i+j}</small><b>${premioTxt(x)}</b>${x.chest?'<small>+ baú de sementes</small>':''}</div>`).join('');
+  PC4.modal(`<div class="pc4ret-pres"><h2>Presente do dia ${n}</h2><p>${n===1?'Primeiro dia da sua sequência':`Você voltou ${n} dias seguidos`}. Volte todo dia: o 7º presente é o grande. O dinheiro dos próximos dias acompanha o seu nível.</p>
     <div class="pc4ret-dias">${dias}</div>
     <p class="pc4ret-prot">${r.protDia===S.daily.date?'A proteção da semana salvou a sua sequência hoje.':prot?'Proteção da semana: disponível (se faltar 1 dia, a sequência não zera).':'Proteção da semana: já usada nesta semana.'}</p>
     <button class="pc4verde pc4ret-col" data-pc4ret="presente">Pegar ${premioTxt(STREAK[i])}</button></div>`, {classe:'pc4ret-modal'}) }
@@ -7780,8 +7912,8 @@ PC4.on('abriu', ()=>setTimeout(checaPresente, 1500));
 PC4.on('dia', ()=>{ try{ dailyCheck() }catch(e){} setTimeout(checaPresente, 800) });
 
 /* ---- para testes e para os outros sistemas ---- */
-window.pc4Ret = {RET, quasePronto, checaPresente, combo:()=>({n:Math.min(cb.n,4), ate:cb.t+RET.comboS*1000}), estado:R, visitaNova, visitaRecebe, relampagoNovo, abreBau, presenteTela, foraTela, protege,
-  _jogo:{sellTo:(...a)=>sellTo(...a), startWork:(...a)=>startWork(...a), claimGoal:(...a)=>claimGoal(...a), level:()=>level(), deliver:(...a)=>deliver(...a), harvest:(...a)=>harvest(...a), plant:(...a)=>plant(...a), dailyCheck:(...a)=>dailyCheck(...a), harvestArea:(...a)=>harvestArea(...a), catchUp:(...a)=>catchUp(...a), today:(...a)=>today(...a)}};
+window.pc4Ret = {RET, quasePronto, checaPresente, combo:()=>({n:Math.min(cb.n,4), ate:cb.t+RET.comboS*1000}), estado:R, visitaNova, visitaRecebe, relampagoNovo, abreBau, presenteTela, presenteInfo, foraTela, protege,
+  _jogo:{vMetas:()=>vMetas(), sellTo:(...a)=>sellTo(...a), startWork:(...a)=>startWork(...a), claimGoal:(...a)=>claimGoal(...a), level:()=>level(), deliver:(...a)=>deliver(...a), harvest:(...a)=>harvest(...a), plant:(...a)=>plant(...a), dailyCheck:(...a)=>dailyCheck(...a), harvestArea:(...a)=>harvestArea(...a), catchUp:(...a)=>catchUp(...a), today:(...a)=>today(...a)}};
 }
 
 // ---------- [PC · Etapa 4 · social] coleção e orgulho (h), liga sempre à vista (i), eventos com prazo (j),
@@ -9043,7 +9175,7 @@ const MAPA4 = (()=>{
   /* ---- elementos ---- */
   let el, cv, cx, W=0, H=0, dpr=1, raf=0, fundo=null;
   function monta(){ if(el) return; el=document.createElement('div'); el.id='pcmundo'; el.hidden=true;
-    el.innerHTML=`<canvas class="m4cv" aria-label="Mapa do mundo"></canvas><svg class="m4inf" aria-hidden="true"></svg><div class="m4ico"></div><div class="m4placas"></div><div class="m4marc"></div><div class="m4tip" hidden></div>
+    el.innerHTML=`<canvas class="m4cv" aria-label="Mapa do mundo"></canvas><svg class="m4inf" aria-hidden="true"></svg><div class="m4ico"></div><div class="m4placas"></div><div class="m4marc"></div><div class="m4nomes" aria-hidden="true"></div><div class="m4tip" hidden></div>
       <div class="m4cab"><div class="m4tit"><b>Mapa do mundo</b><small></small></div><div class="m4bts"><button class="m4volta" data-m4="mundo" hidden>← Mundo</button><button data-m4="fecha">← Voltar à fazenda</button></div></div>
       <div class="m4rot" hidden></div><aside class="m4painel" hidden></aside><div class="m4card" hidden></div><div class="m4cam" hidden></div><div class="m4dica">Clique numa região para ver de perto</div>`;
     document.body.appendChild(el); cv=el.querySelector('.m4cv'); cx=cv.getContext('2d');
@@ -9052,7 +9184,7 @@ const MAPA4 = (()=>{
     el.addEventListener('click', botoes); addEventListener('resize', ()=>{ if(!ST.on) return; tam();
       if(ST.anim){ ST.anim.para = ST.anim.ida? camRegiao(BIO[ST.anim.bio]) : camMundo() }
       else Object.assign(cam, ST.nivel==='regiao'? camRegiao(BIO[ST.bio]) : camMundo());
-      marcadores(); pede() }) }
+      marcadores(); nomes(); pede() }) }
   function camadas(){ if(!el) return; for(const k in CAM) el.classList.toggle('m4sem-'+k, !CAM[k]); const c=el.querySelector('.m4cam'); if(!c) return;
     const vis = MARCADORES && ST.nivel==='regiao' && !ST.anim; c.hidden=!vis; if(!vis) return;
     if(!c.firstChild){ const op=[MARCADORES_LINHAS&&['l','Rodovias e ferrovia'], ['i','Pedágios, pontes e túnel'], ['e','Estação de trem']].filter(Boolean);
@@ -9137,7 +9269,7 @@ const MAPA4 = (()=>{
     const para=camRegiao(b); el.querySelector('.m4dica').hidden=true;
     const fim=()=>{ ST.nivel='regiao'; ST.bio=id; ST.fade=0; cabecalho(); painel(); marcadores(); pede() };
     if(semTela()){ Object.assign(cam,para); fim(); return }
-    ST.anim={de:{...cam}, para, t0:performance.now(), ms:900, ida:true, bio:id, fim}; ST.nivel='mundo'; pede() }
+    ST.anim={de:{...cam}, para, t0:performance.now(), ms:900, ida:true, bio:id, fim}; ST.nivel='mundo'; nomes(); pede() }
   function limpa(){ fechaCard(); camAbre(false); { const c=el.querySelector('.m4cam'); if(c) c.hidden=true } el.querySelector('.m4painel').hidden=true; el.querySelector('.m4marc').innerHTML=''; infraLimpa(); el.classList.remove('m4pronta') }
   function mundo(){ limpa();
     const de=ST.bio; ST.bio=null; const para=camMundo(); const fim=()=>{ ST.nivel='mundo'; cabecalho(); el.querySelector('.m4dica').hidden=false; pede() };
@@ -9147,7 +9279,43 @@ const MAPA4 = (()=>{
     el.querySelector('.m4dica').hidden=false; try{ pcFecha() }catch(e){} try{ if(PC.vila) pcVila(false) }catch(e){} try{ pcVisita('mapa_mundo') }catch(e){} PC4.emit('abriuLugar', {lugar:'mapa_mundo'}); pede() }
   function fecha(){ if(!el || !ST.on) return; try{ DENTRO4.fecha() }catch(e){} ST.on=false; ST.anim=null; ST.bio=null; ST.nivel='mundo'; el.hidden=true; document.body.classList.remove('m4on'); limpa(); rotulo(null) }
   function cabecalho(){ const b=ST.nivel==='regiao'? BIO[ST.bio] : null; el.querySelector('.m4tit b').textContent= b? b.n : 'Mapa do mundo';
-    el.querySelector('.m4tit small').textContent= b? situacao(b).t : 'O vale e as terras em volta: 1.000 km de lado'; el.querySelector('.m4volta').hidden=!b }
+    el.querySelector('.m4tit small').textContent= b? situacao(b).t : 'O vale e as terras em volta: 1.000 km de lado'; el.querySelector('.m4volta').hidden=!b; nomes() }
+  /* ---- [Etapa 13] nomes das regiões no mapa do mundo: um rótulo por região, no ponto mais folgado dela, sem encavalar com os outros, com o
+     cabeçalho nem com a sua fazenda. Tenta o nome inteiro (1 ou 2 linhas), depois o curto; se nem assim couber, só no mouse/toque. No celular vai direto no curto. ---- */
+  const CURTO4 = {sitio:'Sede', vila:'Roças', pomar:'Pomar', rio:'Várzea', pasto:'Pasto', abob:'Abóboras', cafe:'Café', mata:'Cacau', litoral:'Costa', porto:'Porto', cerrado:'Cerrado', sertao:'Sertão', campo:'Campo Alto',
+    eucaliptal:'Eucaliptal', pampa:'Coxilhas', vinhedo:'Parreirais', canaviais:'Canaviais', pantanal:'Pantanal', irrigado:'Vale Verde', floresta:'Floresta', reserva:'Reserva', parque:'Veredas', ti:'Terra Indígena'};
+  const _cand = {};
+  function candNome(b){ if(_cand[b.id]) return _cand[b.id]; const [x0,y0,x1,y1]=b.bbox, L=[], N=26;
+    for(let i=1;i<N;i++) for(let j=1;j<N;j++){ const u=x0+(x1-x0)*i/N, v=y0+(y1-y0)*j/N; if(biomaEm(u,v)!==b) continue; let d=1;
+      for(const r of b.poly) for(let q=0;q<r.length-1;q++){ const [ax,ay]=r[q], [bx,by]=r[q+1], l=(bx-ax)**2+(by-ay)**2||1e-9, k=Math.max(0,Math.min(1,((u-ax)*(bx-ax)+(v-ay)*(by-ay))/l)); d=Math.min(d, Math.hypot(ax+(bx-ax)*k-u, ay+(by-ay)*k-v)) }
+      L.push([u,v,d]) }
+    return _cand[b.id]=L.sort((a,c)=>c[2]-a[2]).slice(0,160) }
+  const bate = (a,b,f=0) => a.x<b.x+b.w+f && b.x<a.x+a.w+f && a.y<b.y+b.h+f && b.y<a.y+a.h+f;
+  const estr = () => W<700;
+  function nomes(){ const box=el?.querySelector('.m4nomes'); if(!box) return; if(ST.nivel!=='mundo' || ST.anim){ box.innerHTML=''; return }
+    const er=el.getBoundingClientRect(), usados=[]; for(const q of el.querySelectorAll('.m4tit,.m4bts,.m4dica')){ const r=q.getBoundingClientRect(); if(r.width) usados.push({x:r.left-er.left, y:r.top-er.top, w:r.width, h:r.height}) }
+    const sd=W4.cid.find(c=>c.t==='sede'); if(sd) usados.push({x:tx(sd.xy[0])-10, y:ty(sd.xy[1])-10, w:20, h:20});
+    const prio = b => b.id==='sitio'? -1 : W4.bio.indexOf(b)<8? 0 : 1, ord=W4.bio.slice().sort((a,b)=> prio(a)-prio(b) || (candNome(b)[0]?.[2]||0)-(candNome(a)[0]?.[2]||0));
+    box.innerHTML='';
+    for(const b of ord){ const c=CURTO4[b.id]||b.n, ps=b.n.split(' '), meio=ps.length>1? [1,2,3].filter(i=>i<ps.length).map(i=>[ps.slice(0,i).join(' '), ps.slice(i).join(' ')]).sort((a,z)=>Math.max(...a.map(s=>s.length))-Math.max(...z.map(s=>s.length)))[0] : null;
+      const vers = estr()? [c] : [meio? meio.join('\n') : null, b.n, c].filter(Boolean); let ok=null;
+      const s=document.createElement('span'); s.className='m4nm n-'+situacao(b).cls; s.dataset.b=b.id; box.appendChild(s);
+      for(const t of vers){ s.textContent=t; const w=s.offsetWidth, h=s.offsetHeight;
+        for(const [u,v] of candNome(b)){ const r={x:tx(u)-w/2, y:ty(v)-h/2, w, h}; if(r.x<Math.max(4,tx(0)) || r.x+w>Math.min(W-4,tx(1)) || r.y<4 || r.y+h>H-4 || usados.some(q=>bate(r,q,4))) continue; ok=r; break }
+        if(ok) break }
+      if(!ok){ s.remove(); continue } usados.push(ok); s.style.left=ok.x.toFixed(1)+'px'; s.style.top=ok.y.toFixed(1)+'px' } }
+  /* ---- [Etapa 13] rótulos dos lugares na região: em cima, ao lado ou embaixo do ponto, sem encavalar. O mais importante escolhe primeiro
+     (fazenda, cidades, compradores, vilas, cachoeiras); quem não tiver lugar fica só com o ponto e mostra o nome no mouse ou no toque. ---- */
+  function arrumaRotulos(x0,x1,y0,y1){ const er=el.getBoundingClientRect(), rel=r=>({x:r.left-er.left, y:r.top-er.top, w:r.width, h:r.height});
+    const bs=[...el.querySelectorAll('.m4p.meu')], pt=bs.map(b=>rel(b.querySelector('i').getBoundingClientRect())), PR={sede:0, cidade:1, servico:2, porto:2, vila:3, cach:4};
+    const usados=[...el.querySelectorAll('.m4cam,.m4placa,.m4tit,.m4bts')].map(q=>rel(q.getBoundingClientRect())).filter(r=>r.w);
+    for(const q of el.querySelectorAll('.m4p:not(.meu) i')) usados.push(rel(q.getBoundingClientRect()));   /* nem em cima do ponto de um vizinho */
+    const cls=b=>PR[(b.className.match(/ t-(\w+)/)||[])[1]]??3, ord=bs.map((b,i)=>i).sort((a,c)=>cls(bs[a])-cls(bs[c]) || pt[a].y-pt[c].y);
+    for(const i of ord){ const b=bs[i], t=b.querySelector('b'), p=pt[i]; b.classList.remove('m4oc'); const w=t.offsetWidth, h=t.offsetHeight, cx=p.x+p.w/2, cy=p.y+p.h/2, g=4; let ok=null;
+      for(const [dx,dy] of [[-w/2,-p.h/2-g-h],[p.w/2+g,-h/2],[-w-p.w/2-g,-h/2],[-w/2,p.h/2+g],[p.w/2,-p.h/2-h],[-w-p.w/2,-p.h/2-h],[p.w/2,p.h/2],[-w-p.w/2,p.h/2]]){ const r={x:cx+dx, y:cy+dy, w, h};
+        if(r.x<4 || r.x+w>x1+20 || r.y<y0-40 || r.y+h>y1+12 || usados.some(q=>bate(r,q,3)) || pt.some((q,j)=>j!==i && bate(r,q,1))) continue; ok=[dx,dy,r]; break }
+      if(!ok){ b.classList.add('m4oc'); const x=Math.max(4-cx, Math.min(-w/2, x1+20-w-cx)); t.style.left=(x+p.w/2)+'px'; t.style.top=(-g-h)+'px'; continue }
+      usados.push(ok[2]); t.style.left=(ok[0]+p.w/2)+'px'; t.style.top=(ok[1]+p.h/2)+'px' } }
   /* ---- painel do bioma (à direita, no espaço que a foto deixa livre) ---- */
   function painel(){ const p=el.querySelector('.m4painel'), b=BIO[ST.bio]; if(!b){ p.hidden=true; return } const s=situacao(b), r=s.r;
     const area = typeof AREAS!=='undefined'? AREAS.find(d=>d.reg===b.id) : null;
@@ -9159,7 +9327,7 @@ const MAPA4 = (()=>{
     p.innerHTML=`<div class="m4pt"><b>${esc(b.n)}</b><span class="m4selo ${s.cls}">${esc(s.t)}</span></div><p>${esc(s.d||'')}</p>${nomeJogo}
       ${r?.gets?.length? `<h4>O que a região traz</h4><ul>${r.gets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${b.cult?.length? `<h4>Culturas do bioma</h4><div class="m4chips">${b.cult.map(c=>`<span>${esc(c)}</span>`).join('')}</div>` : ''}
-      <div class="m4num">${b.km2?`<div><b>${fmt(b.km2)} km²</b>área</div>`:''}${b.alt?`<div><b>${fmt(b.alt)} m</b>altitude média</div>`:''}</div>
+      <div class="m4num">${b.km2?`<div><b>${fmt(b.km2)} km²</b>área da região</div>`:''}${b.alt?`<div><b>${fmt(b.alt)} m</b>altitude média</div>`:''}</div>
       ${b.agua?`<p class="m4agua">${esc(b.agua)}</p>`:''}${bt?`<div class="m4pbts">${bt}</div>`:''}`; p.hidden=false }
   /* ---- marcadores da região ---- */
   const COMPRA = {'Leilão de Gado':'leil','Laticínio Serra Azul':'lati','Frigorífico Boi Bom':'frig','Torrefação Grão Fino':'torr','Porto do Vale':'expo'};
@@ -9171,13 +9339,13 @@ const MAPA4 = (()=>{
     const k=CIDJOGO[p.n], cz=k && typeof CID!=='undefined' && CID.cidades.find(c=>c.k===k); if(cz) return cz.km; return p.c.km }
   function pontos(){ const L=[]; for(const c of W4.cid) L.push({n:c.n, xy:c.xy, b:c.b, t:c.t, c}); for(const c of W4.cach) L.push({n:c.n, xy:c.xy, b:c.b, t:'cach', c}); return L }
   function marcadores(){ const box=el.querySelector('.m4marc'); if(ST.nivel!=='regiao' || ST.anim){ box.innerHTML=''; return }
-    const pn=el.querySelector('.m4painel'), larg=pn && !pn.hidden? pn.offsetWidth+32 : 0, x0=24, x1=W-larg-24, y0=96, y1=H-16;
+    const pn=el.querySelector('.m4painel'), emb=estr(), larg=!emb && pn && !pn.hidden? pn.offsetWidth+32 : 0, x0=24, x1=W-larg-24, y0=emb?150:96, y1=emb && pn && !pn.hidden? H-pn.offsetHeight-14 : H-16;   /* celular: o painel fica embaixo */
     box.innerHTML=pontos().map((p,i)=>{ let X=tx(p.xy[0]), Y=ty(p.xy[1]); const meu=p.b===ST.bio, fora=X<x0||Y<y0||X>x1||Y>y1;
       if(fora && !meu) return '';
       if(fora){ X=Math.min(x1,Math.max(x0,X)); Y=Math.min(y1,Math.max(y0,Y)) }   /* do próprio bioma: nunca some, encosta na borda */
       const cls=`m4p t-${p.t}${meu?' meu':''}${fora?' borda':''}`, est=MARCADORES&&p.c.est;
       return `<button class="${cls}" data-m4p="${i}" data-m4c="${esc(p.n)}" style="left:${X.toFixed(1)}px;top:${Y.toFixed(1)}px"><i></i>${est?'<u class="m4est" title="Estação de trem"></u>':''}<b${est?' data-est="1"':''}>${esc(p.n)}</b></button>` }).join('');
-    infra(x0,x1,y0,y1); camadas() }
+    infra(x0,x1,y0,y1); camadas(); arrumaRotulos(x0,x1,y0,y1) }
   /* ---- [Etapa 8] infraestrutura: linhas (SVG, mesma câmera da foto), ícones só do bioma atual (alvo de toque 40 px), placas e regionais da cidade ---- */
   const NS='http://www.w3.org/2000/svg';
   const pts = l => l.map(q=>tx(q[0]).toFixed(1)+','+ty(q[1]).toFixed(1)).join(' ');
@@ -9260,7 +9428,7 @@ const MAPA4 = (()=>{
   document.addEventListener('keydown', e=>{ if(/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if(e.key==='0' && !ST.on) abre() });
   /* 3. qualquer outro lugar que abrir (teclas 1 a 9, botões do topo, avisos) fecha o mapa, para não abrir atrás dele */
   PC4.on('abriuLugar', d=>{ if(ST.on && d.lugar!=='mapa_mundo') fecha() });
-  return {abre, fecha, regiao, mundo, situacao, pontos, COMPRA, CIDJOGO, kmJogo, estado:()=>({on:ST.on, nivel:ST.nivel, bio:ST.bio, anim:!!ST.anim, card:ST.card, camadas:{...CAM}}), camadas:{abre:camAbre, CAM}, cam, dentro, BIO, tela:()=>({W,H}), tx, ty} })();
+  return {abre, fecha, regiao, mundo, situacao, pontos, COMPRA, CIDJOGO, kmJogo, estado:()=>({on:ST.on, nivel:ST.nivel, bio:ST.bio, anim:!!ST.anim, card:ST.card, camadas:{...CAM}}), camadas:{abre:camAbre, CAM}, cam, dentro, BIO, nomes, CURTO:CURTO4, tela:()=>({W,H}), tx, ty} })();
 /* botão no topo e na Porteira: o mapa entra no lugar do botão "Ir para a Vila do Mercado" (a Vila agora é um ponto do mapa) */
 PC4.topoBotao('pcmundob', '<span>Mapa</span>', ()=>MAPA4.abre(), 'pc4somb');
 document.getElementById('pcmundob')?.setAttribute('title','Mapa do mundo (tecla 0)');
@@ -9450,10 +9618,10 @@ PC4.on('nivel', d=>{ if(!guiaOn()) return; const g=G(), novos=REVELA.filter(r=>r
   for(const r of novos) g.vistos[r.sel]=1; classes();
   if(novos.length && !window.PC_SEM_TELA) setTimeout(()=>PC4.toast(`<b>Novo no nível ${d.para}:</b> ${novos.map(r=>`${esc(r.txt)} <small>(${esc(r.dica)})</small>`).join(' · ')}`, {brilho:true, ms:7000, som:'aviso'}), 1800) });
 
-/* durante os primeiros passos os avisos de canto (nível, pontos, dourada...) esperam: guarda os 3 últimos e mostra no fim */
+/* durante os primeiros passos os avisos de canto (nível, pontos, dourada...) esperam: guarda todos (sem repetir) e mostra no fim, na fila do 89p (no máximo 2 à vista) */
 const _toastG = PC4.toast, _guardados=[];
-PC4.toast = function(html, o={}){ if(window.pc4Guia?.emTutorial?.()){ _guardados.push([html,o]); if(_guardados.length>3) _guardados.shift(); if(o.som) PC4.som(o.som); return null } return _toastG.call(this, html, o) };
-const soltaAvisos = () => { const L=_guardados.splice(0); L.forEach(([h,o],k)=>setTimeout(()=>_toastG.call(PC4, h, o), 600+k*1500)) };
+PC4.toast = function(html, o={}){ if(window.pc4Guia?.emTutorial?.()){ if(!_guardados.some(g=>g[0]===html)) _guardados.push([html,o]); if(o.som) PC4.som(o.som); return null } return _toastG.call(this, html, o) };
+const soltaAvisos = () => { const L=_guardados.splice(0); L.forEach(([h,o],k)=>setTimeout(()=>PC4.toast(h, o), 600+k*60)) };
 /* ---------- tutorial guiado: 1 ação por vez ---------- */
 const PASSOS = [
   null,
@@ -9466,7 +9634,7 @@ function hortaPronta(){ const a=areaById?.('horta'); if(!a) return {pr:0, rem:nu
   for(const p of a.parc){ if(!p.c || !C[p.c]) continue; const r=C[p.c].t-(S.t-p.at); if(r<=0) pr++; else rem=rem==null? r : Math.min(rem, r) } return {pr, rem} }
 function subPasso(p){ if(p===3){ const h=hortaPronta(); return h.pr? `${h.pr} ${h.pr===1?'parcela pronta':'parcelas prontas'}: toque em Colher.` : h.rem!=null? `Crescendo… pronto em ${PC4.tempo(h.rem*1000)}.` : 'Plante de novo na Horta para colher.' }
   if(p===4){ const o=obras(); if(o && !o.feito(0)){ const e=o.estado().obra; return e? `O Mercado fica pronto em ${PC4.tempo(e.end-agora())} (ou acelere com diamante).` : 'Construa o Mercado na Vila primeiro.' }
-    return 'Escolha um comprador e toque em Vender.' }
+    return 'Toque em Vender tudo.' }
   return PASSOS[p]?.s||'' }
 function avanca(para){ const g=G(); if(g.fim || para<=g.p) return; g.p=para; if(para>=5) mostraFim(); desenha(); classes(); try{ save() }catch(e){} }
 PC4.on('plantou', ()=>{ if(G().p===1) avanca(2) });
@@ -9509,9 +9677,21 @@ function desenha(){ let c=document.getElementById('pcgcard'); const g=G();
 /* passo que só espera o tempo (horta crescendo; Mercado em obra e o jogador já está na Vila): sem botão de ir */
 function esperando(p){ if(p===3){ const h=hortaPronta(); return !h.pr && h.rem!=null && !!document.querySelector('#pcgaveta:not([hidden])') }
   if(p===4){ const o=obras(); return !!(o && !o.feito(0) && o.estado().obra && PC.vila) } return false }
+/* [Etapa 13] o anel era medido a cada 400 ms e ainda deslizava 0,2 s: quando o painel mudava de altura ficava até meio segundo fora do botão.
+   Agora acompanha o alvo quadro a quadro enquanto existir. */
+let _raf=0, _alvo='', _rolou=-1e9;
+for(const ev of ['wheel','touchmove']) addEventListener(ev, ()=>{ _rolou=performance.now() }, {passive:true, capture:true});
+function segueAnel(){ _raf=0; if(document.getElementById('pcganel')) anel(_alvo) }
+function visivel(el, r){ let y0=0, y1=innerHeight, rola=null; for(let p=el.parentElement;p && p!==document.body;p=p.parentElement){ if(/auto|scroll/.test(getComputedStyle(p).overflowY)){ const q=p.getBoundingClientRect(); y0=Math.max(y0,q.top); y1=Math.min(y1,q.bottom); if(p.scrollHeight>p.clientHeight+1) rola=p; break } }
+  const c=document.getElementById('pcgcard')?.getBoundingClientRect(); if(rola && c && c.left<r.right && c.right>r.left && c.top>y0) y1=Math.min(y1,c.top);
+  return {ok:r.top>=y0-1 && r.bottom<=y1+1, y0, y1, rola} }
 function anel(sel){ let a=document.getElementById('pcganel'); const el=[...document.querySelectorAll(sel)].find(x=>{ const r=x.getBoundingClientRect(); return r.width>0 && r.height>0 && x.offsetParent!==null });
   if(!el){ a?.remove(); return false } if(!a){ a=document.createElement('div'); a.id='pcganel'; document.body.appendChild(a) }
-  const r=el.getBoundingClientRect(); Object.assign(a.style, {left:(r.left-6)+'px', top:(r.top-6)+'px', width:(r.width+12)+'px', height:(r.height+12)+'px'}); return true }
+  _alvo=sel; if(!_raf) _raf=requestAnimationFrame(segueAnel);
+  const r=el.getBoundingClientRect(), v=visivel(el, r); a.style.visibility= v.ok? '' : 'hidden';
+  /* alvo fora da parte visível do painel: rola até ele (espera se o próprio jogador está rolando) */
+  if(!v.ok && v.rola && performance.now()-_rolou>1500){ const m=(v.y0+v.y1)/2; v.rola.scrollTop+=r.top+r.height/2-m }
+  Object.assign(a.style, {left:(r.left-6)+'px', top:(r.top-6)+'px', width:(r.width+12)+'px', height:(r.height+12)+'px'}); return true }
 setInterval(()=>{ if(!guiaOn() || window.PC_SEM_TELA) return; const g=G();
   /* a abertura foi fechada por fora (clique no fundo ou outra janela): começa o passo 1 mesmo assim */
   if(!g.fim && g.p===0 && window._pcgAbriu && !document.getElementById('pc4modal')){ g.p=1; classes() }
@@ -9529,9 +9709,10 @@ function proximaColheita(){ let rem=null, n=null; for(const d of (typeof AREAS!=
 PC4.widget('pcg_volte', 95, ()=>{ if(!guiaOn() || !G().fim || !S.streak || !S.daily) return '';
   const n=S.streak.n||1, hoje=S.streak.claimed===S.daily.date, x=(typeof STREAK!=='undefined')? STREAK[(hoje? n : n-1)%7] : null;
   const pr = x? (x.g? `${x.g} diamantes` : money(x.c*100*level())) : '';
+  const inf=window.pc4Ret?.presenteInfo?.(), pr1 = hoje||!inf? (x?.c? 'a partir de '+pr : pr) : inf.txt;
   const c=proximaColheita(), hora=c? new Date(agora()+c.rem*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '';
   return `<div class="pcg-volte"><b>${hoje? 'Volte amanhã' : 'Presente de hoje'}</b>
-    <small>${hoje? `Dia ${n+1} seguido: <b>${pr}</b>${x?.chest?' + baú':''}` : `Dia ${n}: <b>${pr}</b> esperando por você`}</small>
+    <small>${hoje? `Dia ${n+1}: <b>${pr1}</b>${x?.chest?' + baú':''}` : `Dia ${n}: <b>${pr1}</b> esperando por você`}</small>
     ${c? `<small>${esc(c.n)} fica pronta às ${hora}</small>` : ''}
     ${hoje? '' : '<button class="pc4ret-b" data-pcgpres="1">Pegar presente</button>'}</div>` });
 document.body.addEventListener('click', e=>{ if(e.target.closest('[data-pcgpres]')) window.pc4Ret?.presenteTela?.() });
@@ -9603,7 +9784,7 @@ function painel(k){ const L=LOTES[k], o=st(), f=faltaNivel(k), em=o.obra?.k===k;
     <div class="btns"><button class="pc4verde" data-fzlacel="1" ${S.gems<custoDiam()?'disabled':''}>Acelerar · ◆ ${custoDiam()}</button></div>` }
   else if(f!=null) corpo=`<p class="fzl-st">Este lote abre no <b>nível ${f}</b>. Até lá a fazenda cresce com plantar, colher e vender.</p>`;
   else if(o.obra) corpo=`<p class="fzl-st">Termine a obra de <b>${esc(LOTES[o.obra.k].n)}</b> primeiro (pronta em ${PC4.tempo(restante())}).</p>`;
-  else corpo=`<p class="fzl-st">Construir é <b>grátis</b>: só leva ${PC4.tempo(L.s*1000)}.</p><div class="btns"><button class="pc4verde" data-fzlconst="${k}">Construir · ${PC4.tempo(L.s*1000)}</button></div>`;
+  else corpo=`<p class="fzl-st">Construir é <b>grátis</b> (não usa dinheiro): só leva ${PC4.tempo(L.s*1000)}.</p><div class="btns"><button class="pc4verde" data-fzlconst="${k}">Construir · ${PC4.tempo(L.s*1000)}</button></div>`;
   return `<div class="fzl-painel"><h2>${esc(L.n)}</h2><p class="fzl-lote">Lote vazio da fazenda</p><p>${esc(L.d)}</p>${corpo}</div>` }
 const _dvL = drawView;
 drawView = function(){ const k=PC.lugar; if(k && LOTES[k] && !feito(k)){ const g=document.getElementById('pcgaveta'); g?.querySelector('.pcabas')?.replaceChildren();
@@ -9646,6 +9827,7 @@ function vendiveis(){ const L=[]; for(const [k,q] of Object.entries(S.silo||{}))
     const bs=(typeof buyersFor==='function'? buyersFor(k) : []).filter(b=>!(S.mk.mad[b.id]>S.t) && (S.mk.cap[b.id]||0)>0);
     if(bs.length) L.push({k, q, bs}) } return L }
 function vendeTudo(){ let n=0, got=0, quem=new Set();
+  { const x=window.pc4Marcos?.paraNovo(vendaliq); if(x){ const ant=S.mkSel; S.mkSel=x.k; const r=ship(x.b, x.k, x.n, S.shipMode); S.mkSel=ant; if(r?.sold){ n+=r.sold; got+=r.got||0; quem.add(BUY[x.b].n) } } }   /* [Etapa 13] parte para o comprador que falta no marco */
   for(const {k, q, bs} of vendiveis()){ let falta=q;
     for(const b of bs.slice().sort((a,c)=>vendaliq(c.id,k,falta)-vendaliq(a.id,k,falta))){ if(falta<1) break; const ant=S.mkSel; S.mkSel=k;
       const r=ship(b.id, k, Math.min(falta, S.mk.cap[b.id]||0), S.shipMode); S.mkSel=ant; if(r?.sold){ n+=r.sold; got+=r.got||0; falta-=r.sold; quem.add(BUY[b.id].n) } } }
@@ -9658,19 +9840,19 @@ vMercado = function(){ let h=_vMerc.apply(this, arguments); if(!guiaOn()) return
   h=h.replace(/\(((?:(?:frota|aluguel): [^()+]+?)(?: \+ (?:frota|aluguel): [^()+]+?)*)\)/g, (m,lista)=>{ const P=lista.split(' + ').map(x=>x.split(': ')), fr=P.filter(x=>x[0]==='frota').map(x=>x[1]), al=P.filter(x=>x[0]==='aluguel').map(x=>x[1]);
     return '('+[fr.length?'da sua frota: '+fr.join(', '):'', al.length?'de aluguel: '+al.join(', '):''].filter(Boolean).join(' · ')+')' });
   const tot=vendiveis().reduce((a,x)=>a+x.q,0);
-  return `<div class="pcg-vtudo"><button class="pc4verde" data-pcvtudo="1" ${tot?'':'disabled'}>Vender tudo (${fmt(tot)})</button><small>${tot? 'cada produto vai para quem paga mais' : 'o silo está vazio: colha primeiro'}</small></div>` + h };
+  return `<div class="pcg-vtudo"><button class="pc4verde" data-pcvtudo="1" ${tot?'':'disabled'}>Vender tudo (${fmt(tot)})</button><small>${tot? (x=>x? `${fmt(x.n)} de ${esc(C[x.k].n.toLowerCase())} para ${esc(BUY[x.b].n)} (conta para o nível)${x.n<tot? ', o resto para quem paga mais' : ''}` : 'cada produto vai para quem paga mais')(window.pc4Marcos?.paraNovo(vendaliq)) : 'o silo está vazio: colha primeiro'}</small></div>` + h };
 document.body.addEventListener('click', e=>{ if(e.target.closest('[data-pcvtudo]')){ vendeTudo() } });
 /* o passo 4 do tutorial também aceita o Vender tudo */
 try{ const P=window.pc4Guia?.PASSOS; if(P?.[4]) P[4].alvo='[data-pcvtudo]:not(:disabled), '+P[4].alvo }catch(e){}
 
 /* ---- avisos do nível com nomes desta edição ---- */
-try{ if(typeof UNL==='object') for(const L of Object.keys(UNL)) UNL[L]=UNL[L].filter(t=>!/canteiro/i.test(t)).map(t=>t.replace(/^Aba (.+)$/,'$1').replace(/^Missão: (.)/,(m,a)=>'Missão nova: '+a.toLowerCase())) }catch(e){}
+try{ if(typeof UNL==='object') for(const L of Object.keys(UNL)) UNL[L]=UNL[L].filter(t=>!/canteiro/i.test(t)).map(t=>t.replace(/^Aba Metas$/,'Metas do dia (na Casa da sede)').replace(/^Aba (.+)$/,'$1').replace(/^Missão: (.)/,(m,a)=>'Missão nova: '+a.toLowerCase())) }catch(e){}
 const _cel = celebrate;
 celebrate = function(t, body){ return _cel.call(this, t, typeof body==='string'? body.replace(/Abriu: /g,'Novidades: ') : body) };
 
 /* ---- próximo passo dentro do painel aberto e no alto da Vila ---- */
 function proxHtml(){ const it=window.pc4Proximo?.(); if(!it) return '';
-  return `<button class="pcg-prox" data-pc4vai="${esc(it.vai)}"><small>Próximo passo</small><b>${esc(it.t)}</b><span>${esc(it.s)}</span></button>` }
+  return `<button class="pcg-prox" data-pc4vai="${esc(it.vai)}"${it.reg?` data-mreg="${it.reg}"`:''}${it.plan?` data-mplan="${it.plan}"`:''}><small>Próximo passo</small><b>${esc(it.t)}</b><span>${esc(it.s)}</span></button>` }
 function poeProx(){ const on=guiaOn() && !window.pc4Guia?.emTutorial?.() && (S?.lvl||1)<12;
   for(const [pai, ref] of [['#pcgaveta:not([hidden])','.pcabas'], ['#pcvila:not([hidden]) .pcvcab',null]]){ const P=document.querySelector(pai);
     let el=P?.querySelector(':scope > .pcg-proxw'); if(!P || !on){ el?.remove(); continue }
@@ -9707,8 +9889,358 @@ function observa(){ const h=document.getElementById('pc4hud'); if(!h || _obs) re
 
 setInterval(()=>{ if(!S || !guiaOn()) return; classes(); if(window.PC_SEM_TELA) return; limpaFim(); poeProx(); observa(); limita() }, 500);
 PC4.on('nivel', classes);
+PC4.on('abriuLugar', ()=>{ if(S && guiaOn()) classes() });   /* [Etapa 13] na hora: antes esperava até 0,5 s e o painel pulava */
 setTimeout(classes, 0);
 window.pc4Novato = {vendeTudo, vendiveis, classes, limita, proxHtml, unl:()=>(typeof UNL==='object'? UNL : {})};
+}
+
+// ---------- [PC · Etapa 13] o que falta para o próximo nível, sempre à vista ----------
+// Achado da Parte 1: do nível 3 em diante o nível só sobe com o marco (75: colher N, 1 obra, vender a 2 compradores, 1 dia no azul...),
+// e nenhuma tela dizia isso. Aqui:
+//  · quadro "Para o nível N+1" no alto do Falta pouco (experiência + cada item do marco, com quanto falta; clicar leva ao lugar);
+//  · "Próximo passo" aponta o item do marco que dá para fazer AGORA (abrir a região que traz o 2º comprador, vender para outro comprador,
+//    construir um lote grátis, colher) em vez de repetir a Horta;
+//  · o marco do topo abre a mesma lista;  · aviso no Mercado de quem ainda não comprou neste nível;
+//  · lote construído na fazenda ou na Vila conta como "1 construção" (S.pc4.obrasN, somado em obraSig de 75);
+//  · encomenda entregue conta como venda àquele comprador;  · encomenda diz como conseguir o produto; níveis 1 e 2 não perdem encomenda.
+// Só com o guia ligado (pc4GuiaOn), menos a contagem. Não muda custo, preço nem o tamanho de nenhum marco.
+{
+const guiaOn = () => (window.pc4GuiaOn? window.pc4GuiaOn() : (!navigator.webdriver || window.PC4_GUIA===true));
+const on = () => !!(guiaOn() && S?.areas && (S.lvl||1)>=MARCO.desde);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const junta = L => L.length>1? L.slice(0,-1).join(', ')+' e '+L.at(-1) : (L[0]||'');
+
+/* ---- lotes construídos contam como obra do marco ---- */
+/* save que já estava num nível com obra pendente e tem lote construído por ele (não o save antigo, com tudo pronto): ganha 1 já feita */
+const obrasN = () => PC4.estado('obrasN', ()=>{ const n=Object.keys(S.pc4?.fazlote?.pr||{}).length; return {n: guiaOn() && S.marco?.lv===S.lvl && MARCO.obra(S.lvl)>0 && n>0 && n<8? 1 : 0} });
+PC4.on('abriu', ()=>{ try{ obrasN() }catch(e){} });
+PC4.on('construiuFazenda', ()=>{ obrasN().n++ });
+PC4.on('construiuVila', ()=>{ obrasN().n++ });
+/* encomenda entregue também é venda a um comprador */
+const _delM = deliver;
+deliver = function(i){ const o=S.mk?.ord?.[i], b=o?.b, n0=S.st.orders; const r=_delM.apply(this, arguments);
+  if(b && S.st.orders>n0){ if(!S.marco || S.marco.lv!==S.lvl) marcoIni(); S.marco.comp[b]=1 } return r };
+
+/* ---- cada item do marco, em português claro, com o que falta e aonde ir ---- */
+const temProduto = b => CROPS.some(c=>has(c) && (!b.wants || b.wants.includes(c.k)));
+const compradores = () => BUYERS.filter(b=>isOpen(b.reg) && buyerOk(b) && temProduto(b));
+const noSilo = b => Object.entries(S.silo||{}).some(([k,q])=>q>0 && C[k] && (!b.wants || b.wants.includes(k)));
+const saldoHoje = () => { let r=0,c=0; for(const [k,v] of Object.entries(S.flow||{})) (/^(vendas|encomendas|contratos|aluguel|sobras|indenizacao)$/.test(k)? r+=v : /^(maquinas|obras|frota|terras|usados|cota)$/.test(k)? 0 : c+=v); return r-c };
+function regiaoPasso(r, porque){ const st=S.regions[r.k]?.st, vai='porteira|1';
+  if(st==='obra'){ const e=S.regions[r.k].end-agora(); return {t:`${r.n} em obra`, s:`pronta em ${PC4.tempo(Math.max(0,e))} · ${porque}`, vai, reg:r.k, espera:true} }
+  if(S.cash>=r.cost) return {t:`Abra a região ${r.n}`, s:`custa ${money(r.cost)} · ${porque}`, vai, reg:r.k, pronto:true};
+  return {t:`Junte ${money(r.cost)} para abrir a região ${r.n}`, s:`faltam ${money(Math.ceil(r.cost-S.cash))} · ${porque}`, vai, reg:r.k, junta:true} }
+/* venda com frete: conta quando a carga chega; até lá o comprador já não é "quem falta" */
+const aCaminho = () => { const M=S.marco, V={}; for(const x of S.ship||[]) if(x.b && !M.comp[x.b] && BUY[x.b]) V[x.b]=Math.min(V[x.b]??1e9, x.end-S.t); return V };
+function passoCompr(it){ const M=S.marco, cam=aCaminho(), nc=Object.keys(cam), novos=compradores().filter(b=>!M.comp[b.id] && !cam[b.id]);
+  const falta=it.n-it.v-nc.length; if(falta<=0){ const k=nc.sort((a,b)=>cam[a]-cam[b])[0]; return {t:`Carga a caminho: ${BUY[k].n}`, s:`chega em ${PC4.tempo(Math.max(0,cam[k])*1000)} e conta para o nível`, vai:'vila_mercado|0', espera:true} }
+  if(novos.length>=falta){ const b=novos.find(noSilo)||novos[0]; return {t:`Venda para ${b.n}`, s:noSilo(b)? falta>1? `faltam ${falta} compradores diferentes neste nível` : 'falta 1 comprador diferente neste nível' : 'colha primeiro; depois venda no Mercado', vai:'vila_mercado|0', pronto:noSilo(b)} }
+  const r=REGIONS.find(r=>S.regions[r.k]?.st!=='open' && r.lvl<=S.lvl && BUYERS.some(b=>b.reg===r.k && b.id!=='coop'));
+  if(r) return regiaoPasso(r, 'traz um comprador novo');
+  return {t:'Venda para outro comprador', s:`${it.v} de ${it.n} neste nível`, vai:'vila_mercado|0'} }
+/* "Vender tudo" separa uma parte para o comprador que falta no nível (senão vai tudo, sempre, para o mesmo que paga mais).
+   Só se a venda não der prejuízo; devolve {b, k, n} ou null */
+function paraNovo(liq){ if(!on()) return null; const i=itens().find(i=>i.k==='compr' && !i.ok); if(!i) return null; const cam=aCaminho(); let m=null;
+  for(const b of compradores()){ if(S.marco.comp[b.id] || cam[b.id] || S.mk.mad[b.id]>S.t) continue;
+    for(const [k,q] of Object.entries(S.silo||{})){ if(!(q>0) || !C[k] || C[k].gado || (b.wants && !b.wants.includes(k))) continue;
+      const mx=Math.min(q, S.mk.cap[b.id]||0); for(const n of new Set([mx, Math.ceil(mx/2), Math.min(mx,5)])){ if(n<1) continue; const g=liq(b.id,k,n)*n; if(g>0 && (!m || g>m.g)) m={b:b.id, k, n, g} } } }
+  return m }
+/* cultura que mais rende por parcela na Horta agora (cotação de hoje menos a semente) */
+const rendeParc = k => { const c=C[k]; return ((c.y[0]+c.y[1])/2)*quote(k)-c.seed };
+function melhorHorta(){ const a=areaById('horta'); if(!a?.open) return null; const L=Object.keys(C).filter(k=>cultOk(a,k) && C[k].y); if(L.length<2) return null; L.sort((x,y)=>rendeParc(y)-rendeParc(x));
+  const usa=a.plan||a.parc.find(p=>p.c)?.c||S.auto; return L[0]!==usa && rendeParc(L[0])>rendeParc(usa)*1.3? {k:L[0], usa} : null }
+function passoObra(){ const l=window.pc4LoteItem?.(); if(l) return l.pronto? {t:l.t, s:'grátis, conta para o nível', vai:l.vai, pronto:true} : {t:l.t, s:l.s, vai:l.vai, espera:true};
+  const v=window.pc4Cidade?.obras?.proxLote?.(); if(v!=null) return {t:'Construa um prédio na Vila', s:'grátis, conta para o nível', vai:'vila', pronto:true};
+  for(const [k,st] of Object.entries(S.regions||{})) if(st.st==='obra') return regiaoPasso(REG[k], 'conta para o nível');
+  if(S.obras?.q) return {t:`${BUILD[S.obras.q.k]?.n||'Obra'} em obra`, s:`pronta em ${PC4.tempo(Math.max(0,S.obras.q.end-agora()))}`, vai:'galpao_silos|0', espera:true};
+  const L=[]; for(const g of REGIONS) if(!S.regions[g.k] && S.lvl>=g.lvl && g.cost>0) L.push({c:g.cost, r:g});
+  for(const [k,b] of Object.entries(BUILD)){ const l=blv(k); if(l<5 && S.lvl>=b.lvl) L.push({c:B.cost(k,l), t:`${l?'Melhore':'Construa'}: ${b.n}`, vai:'galpao_silos|0'}) }
+  for(const id of ['horta','alto']){ const a=areaById(id), d=AREA[id]; if(!a?.open) continue; const np=d.tipo==='horta'? d.np+8 : d.np; if(a.lim<Math.max(np,a.parc.length)) L.push({c:ampCusto(a), t:`Amplie: ${d.n}`, vai:'a:'+id}) }
+  if(!L.length) return {t:'Faça 1 construção ou melhoria', s:'obra, máquina, região ou ampliar área', vai:'galpao_silos|0'};
+  L.sort((a,b)=>a.c-b.c); const x=L[0]; if(x.r) return regiaoPasso(x.r, 'conta para o nível');
+  return S.cash>=x.c? {t:x.t, s:`custa ${money(x.c)} · conta para o nível`, vai:x.vai, pronto:true} : {t:x.t, s:`custa ${money(x.c)}, faltam ${money(Math.ceil(x.c-S.cash))}`, vai:x.vai, junta:true} }
+const TITULO = {
+  prod: it=>`Colher ${fmt(it.n)} produtos`, obra: ()=>'Fazer 1 construção ou melhoria',
+  compr: it=>`Vender para ${it.n} compradores diferentes`, azul: it=>`Fechar ${it.n} dia${it.n>1?'s':''} no azul`,
+  folha: it=>`Pagar a folha em dia por ${it.n} dias`, margem: ()=>'Margem acima de 10% em 7 dias', reserva: it=>`Caixa para ${it.n} dias de custo` };
+/* itens do marco com título, contagem e a ação concreta */
+function itens(){ if(!on()) return []; const m=marcoEstado(), g=MARCO.gestao(S.lvl).k;
+  return m.itens.map(i=>{ const k=i.k==='gest'? g : i.k, v=Math.max(0,Math.min(i.v,i.n)); const o={k, ok:!!i.ok, n:i.n, v:i.v, f:i.n? v/i.n : 0, titulo:TITULO[k]? TITULO[k](i) : i.t, conta:`${fmt(Math.floor(v))} de ${fmt(i.n)}`};
+    if(o.ok) return o;
+    if(k==='compr') o.passo=passoCompr(i);
+    else if(k==='obra') o.passo=passoObra();
+    else if(k==='azul'){ const s=saldoHoje(), resta=(DAY-(S.t%DAY))*1000; const mh=s<=0? melhorHorta() : null; o.passo= mh? {t:`Plante ${C[mh.k].n.toLowerCase()} para fechar no azul`, s:`hoje −${money(Math.abs(Math.round(s)))} · rende mais que ${C[mh.usa]?.n.toLowerCase()||'o plantio de agora'}`, vai:'a:horta', plan:mh.k, troca:true} : {t:'Feche o dia no azul', s:`hoje ${s>=0?'+':'−'}${money(Math.abs(Math.round(s)))} · o dia fecha em ${PC4.tempo(resta)}`, vai:s>0? 'escritorio|0' : 'vila_mercado|0', espera:s>0} }
+    else if(k==='prod') o.passo={t:`Colha mais ${fmt(Math.ceil(i.n-i.v))} produtos`, s:'plante e colha em qualquer área', vai:'a:horta'};
+    else o.passo={t:o.titulo, s:o.conta, vai:i.lugar+'|0'};
+    if(!pc4Lote.feito('escritorio') && /^escritorio/.test(o.passo.vai)) o.passo.vai='vila_mercado|0';   /* Escritório ainda é lote vazio */
+    return o }) }
+const xpInfo = () => { const p=xpFor(S.lvl+1), b=xpFor(S.lvl); return {v:Math.round(S.xp), p, ok:S.xp>=p, f:Math.max(0,Math.min(1,(S.xp-b)/Math.max(1,p-b)))} };
+
+/* ---- quadro no alto do Falta pouco ---- */
+function linhas(){ const x=xpInfo(); return [{k:'xp', ok:x.ok, titulo:'Experiência', conta:x.ok? 'completa' : `${fmt(Math.min(x.v,x.p))} de ${fmt(x.p)}`, vai:'a:horta'}, ...itens().map(i=>({...i, vai:i.passo?.vai||'', reg:i.passo?.reg, plan:i.passo?.plan}))] }
+/* no celular em pé: nome curto, duas colunas (o painel não pode tapar a fazenda) */
+const CURTO = {xp:'Experiência', prod:'Colher', obra:'Construir', compr:'Compradores', azul:'Dia no azul', folha:'Folha em dia', margem:'Margem', reserva:'Caixa'};
+const linhaHtml = l => `<button class="pcm-i${l.ok?' ok':''}" ${l.vai? `data-pc4vai="${esc(l.vai)}"` : 'disabled'}${l.reg?` data-mreg="${l.reg}"`:''}${l.plan?` data-mplan="${l.plan}"`:''}><i>${l.ok?'✓':''}</i><span class="pcm-l">${esc(l.titulo)}</span><span class="pcm-c">${esc(CURTO[l.k]||l.titulo)}</span><b class="pcm-l">${esc(l.conta)}</b><b class="pcm-c">${esc(l.conta.replace(' de ','/'))}</b></button>`;
+function quadro(){ if(!on()) return ''; return `<div class="pcm-q"><div class="pc4ret-h">Para o nível ${S.lvl+1}</div>${linhas().map(linhaHtml).join('')}</div>` }
+
+/* ---- próximo passo: o que dá para fazer agora e destrava o nível ---- */
+function proximo(L){ const I=itens().filter(i=>!i.ok); if(!I.length) return null; const por=k=>I.find(i=>i.k===k), alvo=`para o nível ${S.lvl+1}`;
+  const faz=(i)=>({tipo:i.k==='obra'?'obra':'meta', t:i.passo.t, s:i.passo.s, f:i.f, vai:i.passo.vai, reg:i.passo.reg, plan:i.passo.plan, pronto:!!i.passo.pronto, marco:1});
+  const c=por('compr'), o=por('obra'), p=por('prod'), a=por('azul');
+  if(c?.passo.pronto) return faz(c);
+  if(o?.passo.pronto) return faz(o);
+  if(a?.passo.troca && !p && !o) return faz(a);
+  const col=L.find(x=>x.tipo==='colheita' && x.pronto); if(col) return {...col, s:p? `${col.s} · ${alvo}: ${p.conta}` : col.s};
+  const estoque=Object.entries(S.silo||{}).reduce((s,[k,q])=>s+(C[k]&&q>0?q:0),0);
+  const jun=[c,o].find(i=>i?.passo.junta);
+  if(jun && estoque>=5) return {tipo:'meta', t:'Venda no Mercado', s:`${jun.passo.t.replace(/^Junte/,'junte').replace(/^(?!junte)/,'para: ')} (tem ${money(Math.floor(S.cash))})`, f:jun.f, vai:'vila_mercado|0', pronto:true, marco:1};
+  if(jun) return faz(jun);
+  /* esperando ou plantando: a ação é a da lavoura, com a contagem do nível */
+  if(p){ const q=L.find(x=>x.tipo==='colheita'); return q? {...q, s:`${q.s} · colheu ${p.conta} ${alvo}`} : faz(p) }
+  return faz(a||c||o||I[0]) }
+function lista(L){ if(!on()) return L; const p=proximo(L); if(!p) return L; return [p, ...L.filter(x=>x.t!==p.t && x.vai!==p.vai)].slice(0,3) }
+/* frase curta para o aviso de nível novo */
+function resumo(N){ if(N<MARCO.desde) return 'A fazenda cresceu.'; const g=MARCO.gestao(N), P=[`colha ${fmt(MARCO.prod(N))} produtos`]; if(MARCO.obra(N)) P.push('faça 1 construção');
+  P.push({compr:`venda para ${g.n} compradores diferentes`, azul:`feche ${g.n} dia${g.n>1?'s':''} no azul`}[g.k]||g.t); return `Para o nível ${N+1}: ${junta(P)}.` }
+
+/* a região certa já vem escolhida no mapa das regiões */
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-mreg]'); if(!b || !REG[b.dataset.mreg]) return; S.mapSel=b.dataset.mreg;
+  /* e o cartão dela (preço e botão Construir) aparece na tela, sem precisar procurar abaixo do mapa */
+  for(const ms of [200, 650]) setTimeout(()=>{ if(PC.lugar==='porteira') (document.querySelector('#pcgaveta .regcard button') || document.querySelector('#pcgaveta .regcard'))?.scrollIntoView({block:'center'}) }, ms) }, true);
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-mplan]'), a=areaById('horta'); if(b && a && cultOk(a,b.dataset.mplan)) a.plan=b.dataset.mplan }, true);
+/* painel novo abre do começo (antes ficava na rolagem do painel anterior) */
+const _abreM = pcAbre;
+pcAbre = function(l, a){ const k0=PC.lugar+'|'+PC.aba; const r=_abreM.apply(this, arguments); if(guiaOn() && !window.PC_SEM_TELA && PC.lugar+'|'+PC.aba!==k0) for(let e=document.getElementById('view'); e && e!==document.body; e=e.parentElement) e.scrollTop=0; return r };
+
+/* ---- topo: "Nível 3 · 1 de 3 para o 4" e a mesma lista ao clicar ---- */
+const _topoM = pcTopo;
+pcTopo = function(){ const r=_topoM.apply(this, arguments); if(!on()) return r; const el=document.getElementById('pcnivel'); if(!el) return r; const L=linhas(), n=L.filter(l=>l.ok).length;
+  el.innerHTML=`Nível <b>${S.lvl}</b> <small>${n} de ${L.length} para o ${S.lvl+1}</small>`; return r };
+const _marcoAbre = pcMarcoAbre;
+pcMarcoAbre = function(){ if(!on()) return _marcoAbre.apply(this, arguments); const el=document.getElementById('pcmarcoc'); if(!el.hidden){ el.hidden=true; return }
+  el.innerHTML=`<h3>Para o nível ${S.lvl+1}</h3>${linhas().map(linhaHtml).join('')}`; el.hidden=false };
+document.body.addEventListener('click', e=>{ if(e.target.closest('#pcmarcoc [data-pc4vai]')) document.getElementById('pcmarcoc').hidden=true });
+
+/* ---- Mercado: quem ainda não comprou neste nível, e como conseguir o produto de cada encomenda ---- */
+function comoFazer(o){ const c=C[o.k], livre=Math.max(0,(S.silo[o.k]||0)-(typeof fnRes==='function'? fnRes(o.k) : 0)), falta=o.q-livre; if(falta<=0) return '<p class="pcm-como ok">Você já tem: é só entregar.</p>'; if(c.animal) return '';
+  const cresce=S.areas.list.reduce((n,a)=>n+(a.open? a.parc.filter(p=>p.c===o.k).length : 0),0), da=(S.t+c.t)<o.end;
+  if(cresce) return `<p class="pcm-como">${cresce} parcela${cresce>1?'s':''} de ${esc(c.n.toLowerCase())} crescendo. Colha e entregue aqui.</p>`;
+  const a=S.areas.list.find(a=>a.open && cultOk(a,o.k)); if(!a) return '';
+  return da? `<p class="pcm-como">Faltam ${fmt(falta)}. Plante ${esc(c.n.toLowerCase())} na ${esc(AREA[a.id].n)}: pronto em ${PC4.tempo(c.t*1000)}. <button class="alt" data-pcmplanta="${a.id}|${o.k}">Plantar ${esc(c.n.toLowerCase())}</button></p>`
+    : '<p class="pcm-como">Não dá mais tempo de plantar para esta. Pode deixar: não há multa.</p>' }
+document.body.addEventListener('click', e=>{ const b=e.target.closest('[data-pcmplanta]'); if(!b) return; const [id,k]=b.dataset.pcmplanta.split('|'), a=areaById(id); if(!a || !cultOk(a,k)) return; a.plan=k; pcAbre('areas_plantio',0,id) });
+const _mercM = vMercado;
+vMercado = function(){ let h=_mercM.apply(this, arguments); if(!guiaOn() || !S.areas) return h;
+  (S.mk.ord||[]).forEach((o,i)=>{ const x=`<button data-deliver="${i}"`; if(C[o.k]) h=h.replace(x, comoFazer(o)+x) });
+  if(!on()) return h; const c=itens().find(i=>i.k==='compr' && !i.ok); if(!c) return h; const cam=aCaminho(), novos=compradores().filter(b=>!S.marco.comp[b.id] && !cam[b.id]).map(b=>b.n), ja=[...Object.keys(S.marco.comp).map(k=>BUY[k]?.n).filter(Boolean), ...Object.keys(cam).map(k=>BUY[k].n+' (carga a caminho)')];
+  const reg=c.passo.reg? ` <button class="alt" data-pc4vai="${c.passo.vai}" data-mreg="${c.passo.reg}">Ver a região</button>` : '';
+  return `<div class="pcm-merc"><b>Para o nível ${S.lvl+1}: venda para ${c.n} compradores diferentes (${c.conta})</b><span>${ja.length? `Já comprou: ${esc(junta(ja))}. `:''}${reg? `${esc(c.passo.t)} (${esc(c.passo.s)}).` : novos.length? `Ainda não ${novos.length>1?'compraram':'comprou'}: ${esc(junta(novos))}.` : ''}</span>${reg}</div>`+h };
+
+/* ---- níveis 1 e 2 não veem as encomendas (87p): o prazo delas não corre; no nível 3 começam com pelo menos 2 dias de jogo ---- */
+PC4.on('segundo', ()=>{ if(!S?.mk?.ord || !guiaOn() || (S.lvl||1)>=3) return; for(const o of S.mk.ord) o.end=Math.max(o.end, S.t+2*DAY) });
+/* encomenda vencida sai na hora (antes ficava com prazo negativo até virar o dia) */
+PC4.on('segundo', ()=>{ if(!S?.mk?.ord || !guiaOn()) return; const v=S.mk.ord.filter(o=>o.end<=S.t); if(!v.length) return; S.mk.ord=S.mk.ord.filter(o=>o.end>S.t);
+  for(const o of v) news(`${BUY[o.b].n} desistiu da encomenda de ${C[o.k].n.toLowerCase()}.`); fillOrders(); if(PC.lugar==='vila_mercado' && !window.PC_SEM_TELA) drawView() });
+/* português das notícias do jogo antigo */
+PC4.on('segundo', ()=>{ for(const n of (S?.mk?.news||[]).slice(0,4)) if(/está apertado com|todo o alface|todo o laranja|todo o abóbora/.test(n.m)) n.m=n.m.replace('está apertado com','está em aperto com').replace(/todo o (alface|laranja|abóbora)/,'toda a $1') });
+/* Esc fecha a janela aberta (menos as que pedem uma escolha) */
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.querySelector('#pc4modal .pc4x')){ e.stopImmediatePropagation(); PC4.fechaModal() } }, true);
+/* ---- região começou: diz para onde foi o dinheiro (o lote da fazenda é grátis, a região não) ---- */
+let _regs=null;
+PC4.on('segundo', ()=>{ if(!S?.regions || !guiaOn()) return; const em=Object.keys(S.regions).filter(k=>S.regions[k].st==='obra').join();
+  if(_regs!=null && em!==_regs && !window.PC_SEM_TELA) for(const k of em.split(',').filter(Boolean)) if(!_regs.split(',').includes(k)) PC4.toast(`<b>${esc(REG[k].n)} em obra:</b> você pagou ${money(REG[k].cost)}. Pronta em ${PC4.tempo(Math.max(0,S.regions[k].end-agora()))}.`, {ms:6000});
+  _regs=em });
+
+window.pc4Marcos = {paraNovo, on, itens, linhas, quadro, lista, proximo, resumo, xpInfo};
+}
+
+// ---------- [PC · Etapa 13] visual: avisos em fila, plaquinhas da fazenda sem encavalar, barra de cima enxuta, título único ----------
+// Pontos C e E do COMANDO_ETAPA_13. Tudo só com o guia ligado (pc4GuiaOn; nos testes window.PC4_GUIA=true). Nada muda no save.
+{
+const guiaOn = () => (window.pc4GuiaOn? window.pc4GuiaOn() : (!navigator.webdriver || window.PC4_GUIA===true));
+const on = () => guiaOn() && !window.PC_SEM_TELA;
+const estreito = () => innerWidth<700 && innerHeight>innerWidth;
+const $i = id => document.getElementById(id);
+const cx = el => { if(!el || el.hidden || getComputedStyle(el).display==='none') return null; const r=el.getBoundingClientRect(); return r.width>0 && r.height>0? r : null };
+const gaveta = () => cx($i('pcgaveta')), vila = () => cx($i('pcvila'));
+
+/* ================= C · avisos: no máximo 2 à vista, os outros em fila ================= */
+const MAX=2, fila=[], filaC=[];
+/* celular com a fazenda à vista e o quadro do nível aberto: 1 por vez (não sobra faixa livre para 2) */
+const maxJa = () => estreito() && (S?.lvl||1)>=3 && !PC.lugar && !PC.vila ? 1 : MAX;
+const festa = () => { const t=$i('toast'); return !!t && !t.hidden };
+const visiveis = () => [...($i('pc4toasts')?.children||[])];
+/* o texto de lugar tem de valer na tela em que o jogador está */
+const CARTAO = {Cidade:'cidade', Liga:'soc_liga', Escola:'estudos', Eventos:'soc_eventos'};
+let _chT=0;
+const aVista = sel => !!cx(document.querySelector(sel));
+function traduz(h){ if(typeof h!=='string') return h; const cel=estreito(), cob=!!(gaveta()||vila());
+  h=h.replace(/cartão (Cidade|Liga|Escola|Eventos), ao lado/g, (m,n)=> n==='Escola' && !document.querySelector('#pc4hud [data-pc4w="estudos"]')? (window.pc4Lote?.vazio?.('escola')? 'construa a Escola, na fazenda' : 'prédio da Escola, na fazenda')   // o cartão da Escola só existe com ponto para estudar
+    : cel? `cartão ${n}, em "Mais", ${cob?'na tela da fazenda':'embaixo'}` : cob? `cartão ${n}, na tela da fazenda`
+    : document.querySelector(`#pc4hud .pcg-extra[data-pc4w="${CARTAO[n]}"]`)? `cartão ${n}, em "Mais", ao lado` : m);
+  h=h.replace(/Veja ao lado\./g, m=> cob? 'Veja na tela da fazenda.' : cel? 'Veja embaixo.' : m);
+  let mais=false; const alto=(sel, ok, no)=>()=>{ if(aVista(sel)) return ok; mais=true; return no };
+  h=h.replace(/botão Mapa, no alto/g, alto('#pcmundob','botão Mapa, no alto','botão Mapa, em "⋯", no alto')).replace(/botão Troféus, no alto/g, alto('#pc4trof','botão Troféus, no alto','botão Troféus, em "⋯", no alto'))
+     .replace(/o sino no alto/g, alto('#pcsino','o sino no alto','o sino, em "⋯", no alto')).replace(/\(no alto\)/g, alto('#pc4mostrar','(no alto)','(em "⋯", no alto)'));
+  if(mais){ const b=$i('pcgmais'); b?.classList.remove('pcg-chama'); void b?.offsetWidth; b?.classList.add('pcg-chama'); clearTimeout(_chT); _chT=setTimeout(()=>b?.classList.remove('pcg-chama'), 9000) }
+  return h }
+const _toast = PC4.toast;
+PC4.toast = function(html, o={}){ if(!on() || window.pc4Guia?.emTutorial?.()) return _toast.call(this, html, o);
+  const igual=visiveis().find(d=>d._cru===html); if(igual) return igual; if(fila.some(f=>f[0]===html)) return null;
+  const n0=visiveis().length; fila.push([html, o]); bomba(); const v=visiveis().find(d=>d._cru===html);
+  if(!v && o.som){ PC4.som(o.som); fila.at(-1)[1]={...o, som:null} }   // na fila: o som toca na hora, o texto espera a vez
+  return v||null };
+function bomba(){ if(!on()) return; const m=!!$i('pc4modal');
+  /* janela aberta cobre os avisos: eles esperam; aviso que mal apareceu volta para a fila */
+  if(m){ for(const d of visiveis()) if(d._cru && performance.now()-d._t0 < d._ms*.5){ fila.unshift([d._cru, {...d._o, som:null}]); d.remove() } posiciona(); return }
+  while(fila.length && visiveis().length+(festa()?1:0)<maxJa()){ const [h,o]=fila.shift(), d=_toast.call(PC4, traduz(h), o); if(d){ d._cru=h; d._o=o; d._ms=o.ms||4200; d._t0=performance.now() } }
+  posiciona() }
+/* parte livre da tela: entre o minimapa e a coluna (ou a gaveta), embaixo, onde não há X, cartão do tutorial nem plaquinha */
+function posiciona(){ const b=$i('pc4toasts'), t=$i('toast'); if(!b || !on()) return; const W=innerWidth, H=innerHeight, cel=estreito(), g=gaveta(), v=vila(), hud=cx($i('pc4hud'));
+  let L=0, R=W, base=cel||H<800?10:18;
+  if(g && g.left>W*.3) R=g.left; else if(!g && !v && hud && hud.left>W*.5) R=hud.left;
+  const mini=v||g&&g.left<=W*.3? null : cx($i('pcmini')); if(mini){ if(R-mini.right>=380) L=mini.right; else base=H-mini.top+8 }
+  if(!g && !v && hud && hud.left<=W*.5) base=Math.max(base, H-hud.top+8);
+  if(v && !g || v && g && R>400){ const f=cx(document.querySelector('#pcvila .cdrodape')); if(f) base=Math.max(base, H-f.top+8) }
+  const card=cx($i('pcgcard')); if(card) base=Math.max(base, H-card.top+8);
+  const larg=Math.min(620, R-L-(cel?16:24));
+  Object.assign(b.style, {left:((L+R)/2)+'px', right:'auto', top:'auto', bottom:base+'px', transform:'translateX(-50%)', maxWidth:larg+'px'});
+  if(t) Object.assign(t.style, {left:(R/2)+'px', maxWidth:Math.min(420, R-24)+'px', boxSizing:'border-box'});
+  /* a festa fica no alto; onde ela passaria por cima do X do painel (celular) ou do "Voltar" da Vila, desce para baixo do cabeçalho */
+  if(t){ const cab= g? (g.left<=W*.3? cx(document.querySelector('#pcgaveta .pccab')) : null) : v? cx(document.querySelector('#pcvila .pcvcab')) : null; cab? t.style.setProperty('top', (cab.bottom+8)+'px', 'important') : t.style.removeProperty('top') } }
+const estadoTela = () => [estreito(), !!gaveta(), !!vila(), innerWidth].join();
+let _est='';
+function reage(){ if(!on()) return; const e=estadoTela(); if(e!==_est){ _est=e; pcSujo=true; for(const d of visiveis()) if(d._cru){ const h=traduz(d._cru); if(h!==d._txt){ d._txt=h; d.innerHTML=h } } } bomba() }
+/* festa (janelinha "Oba!"): duas seguidas não se apagam, a segunda espera */
+const _celV = celebrate;
+let _festaT=0;
+celebrate = function(t, body){ if(!on()) return _celV.apply(this, arguments);
+  /* no tutorial vira aviso (sai no fim dele); fora dele a janelinha some sozinha em 8 s, sem esperar o "Oba!" */
+  if(window.pc4Guia?.emTutorial?.()){ PC4.toast(`<b>${t}</b>${body? ' · '+body : ''}`, {brilho:true, ms:6000}); return }
+  clearTimeout(_festaT); _festaT=setTimeout(function some(){ if(festa()){ $i('toastok')?.click(); if(filaC.length || festa()) _festaT=setTimeout(some, 8000) } }, 8000); if(festa()){ if(!filaC.some(f=>f[0]===t && f[1]===body)) filaC.push([t, body]); return } const r=_celV.apply(this, arguments); posiciona(); return r };
+const obs = new MutationObserver(()=>{ if(!on()) return; if(filaC.length && !festa()) setTimeout(()=>{ if(filaC.length && !festa()){ const f=filaC.shift(); _celV(f[0], f[1]); posiciona() } }, 250); reage() });
+for(const id of ['toast','pcgaveta','pcvila']) if($i(id)) obs.observe($i(id), {attributes:true, attributeFilter:['hidden']});
+obs.observe($i('pc4toasts'), {childList:true}); obs.observe(document.body, {childList:true});
+addEventListener('resize', reage); setInterval(()=>{ if(visiveis().length || fila.length || festa()) reage() }, 300);
+
+/* ================= E4 · barra de cima ================= */
+function barra(){ const b=document.body, L=S?.lvl||1, g=guiaOn(); b.classList.toggle('pcg-menos', g && L<5); b.classList.toggle('pcg-l3', g && L===3);
+  /* celular: além do dinheiro, diamante e nível cabe 1 botão, o que o nível acabou de abrir (Mapa do 2 ao 4, Troféus do 5 em diante); se o dinheiro crescer e não couber, ele volta para o "⋯" */
+  b.classList.toggle('pcg-cmapa', g && L>1 && L<5); b.classList.toggle('pcg-ctrof', g && L>=5);
+  if(g && estreito() && !b.classList.contains('pcg-mais')){ b.classList.remove('pcg-aperta'); const t=$i('pctopo'); if(t && t.scrollWidth>t.clientWidth) b.classList.add('pcg-aperta') } }
+PC4.on('nivel', barra); PC4.on('segundo', barra); PC4.on('abriu', barra); setTimeout(barra, 0);
+$i('pcgmais')?.addEventListener('click', ()=>$i('pcgmais').classList.remove('pcg-chama'));
+
+/* ================= E5 · título do painel uma vez só ================= */
+const limpo = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase();
+function titulo(){ const g=$i('pcgaveta'), v=$i('view'); if(!g || !v) return; const h=v.querySelector(':scope > h2, :scope > .fzl-painel > h2'), t=limpo(h?.textContent);
+  g.classList.toggle('pctitdup', !!t && guiaOn() && (t===limpo(g.querySelector('.pctit')?.textContent) || t===limpo(g.querySelector('.pcchips button.on')?.textContent) || t==='mercado' && PC.lugar!=='vila_mercado')) }   // a aba Silo e a de frete usam a tela antiga do Mercado: o título dela não vale fora da Vila
+{ const o=new MutationObserver(titulo), g=$i('pcgaveta'); if(g) o.observe(g, {childList:true, subtree:true, characterData:true}) }
+
+/* ================= E1, E3 · plaquinhas da fazenda ================= */
+const CURTA = {horta:'Horta', alto:'Lavoura do Alto', pomar:'Pomar', varzea:'Várzea', pasto:'Pasto', estufas:'Estufas', abob:'Abóboras', cafe:'Cafezal', grande:'Lavoura Grande'};
+const lvArea = d => d.reg? (REG[d.reg]?.lvl||1) : d.tipo==='estufa'? (BUILD.estufa?.lvl||12) : 1;
+const C_OK='#CFE0B4', C_OURO='#F2C14E', C_MAU='#FF9B8A', C_TRAVA='#CDBB9A';
+/* o que mostrar de cada lugar: {txt, curto, sub, cor, modo:'cheia'|'selo'|null, imp (importante: ganha seta na borda do celular), pri} */
+function lista(T){ const L=S.lvl||1, nov=L<3, cel=estreito(), out=[];
+  const lt=window.pc4Lote, vz=Object.keys(PCPOS).filter(k=>T.lote(k)), lv=k=>lt.LOTES[k].lv, proxLv=Math.min(...vz.map(lv).filter(n=>n>L)), proxAr=Math.min(...AREAS.filter(d=>!pcArea(d)?.open).map(lvArea).filter(n=>n>L));
+  for(const [k,p] of Object.entries(PCPOS)){ const Lg=LUGARES[k]; if(!Lg) continue; let txt=T.curto[k]||Lg.n; const o={k, p, txt, curto:txt, sub:'', cor:C_OK, modo:'cheia', imp:false, pri:3, tecla:Lg.tecla, n:T.lote(k)?0:T.tier(k)};
+    if(T.lote(k)){ const f=L<lv(k)? lv(k) : null; o.lv=f; o.sub=lt.rotulo(k)||('nível '+f);
+      if(f==null){ o.pri=1; o.imp=true; o.cor=C_OURO; if(o.sub==='depois da obra') o.sub= cel? 'na fila' : o.sub } else { o.cor=C_TRAVA; if(f===proxLv){ o.pri=5; o.modo='cheia' } else { o.pri=7; o.modo= nov && !cel? null : 'selo' } } }
+    if(k==='casa_sede') o.pri=2;
+    if(k==='porteira'){ o.pri=nov?2:3; o.imp=true; if(nov) o.txt=o.curto='Porteira · Vila' }
+    out.push(o) }
+  for(const d of AREAS){ const a=pcArea(d), ab=!!a?.open, I=ab&&d.tipo!=='pasto'? pcAreaInfo(a) : null, o={k:'a:'+d.id, m:d.mapa, d, txt:d.n, curto:CURTA[d.id]||d.n, sub:'', cor:C_OK, modo:'cheia', imp:false, pri:4};
+    if(ab){ if(a.prob){ o.sub=PROB[a.prob.k].n+'!'; o.cor=C_MAU; o.imp=true } else if(d.tipo==='pasto') o.sub=(S.gado?.h?.length||0)+' cabeças';
+        else if(I.pr.length){ o.sub=I.pr.length+(I.pr.length===1?' pronta':' prontas'); o.cor=C_OURO; o.imp=true } else if(I.pl.length) o.sub='crescendo'; else { o.sub='vazia'; o.imp=true }
+      if(d.id==='horta') o.pri=1; else if(L<2 && !a.prob && !I?.pl.length) o.modo=null }
+    else { const n=lvArea(d); o.cor=C_TRAVA; if(L>=n){ o.sub= d.tipo==='estufa'? 'construir' : 'à venda'; o.cor=C_OURO; o.pri=5 } else { o.lv=n; o.sub='nível '+n; o.pri=n===proxAr?6:8; o.modo= nov? null : n===proxAr? 'cheia' : 'selo' } }
+    out.push(o) }
+  return out }
+const FT='700 15px Bitter, Georgia, serif', FTc='700 13px Bitter, Georgia, serif', FS='700 13px SourceSans, "Source Sans 3", "Segoe UI", system-ui, sans-serif', FSc='700 12px SourceSans, "Source Sans 3", "Segoe UI", system-ui, sans-serif';
+const larg = (c, f, t) => { c.font=f; return c.measureText(t).width };
+function cadeado(c, x, y, cor){ c.save(); c.fillStyle=cor; c.strokeStyle=cor; c.lineWidth=1.7; c.beginPath(); c.arc(x+4.5,y+4.6,3,Math.PI,0); c.lineTo(x+7.5,y+6.5); c.moveTo(x+1.5,y+4.6); c.lineTo(x+1.5,y+6.5); c.stroke(); c.beginPath(); c.roundRect(x,y+5.6,9,6.6,1.6); c.fill(); c.restore() }
+/* mede e desenha: 'cheia' = nome + situação; 'selo' = cadeado + número do nível */
+function medida(c, o, cel){ if(o.modo==='selo') return {w:larg(c,FS,String(o.lv||''))+(o.lv?27:21), h:20};
+  const w=larg(c, cel?FTc:FT, o.nome)+(o.sub? larg(c, cel?FSc:FS, o.sub)+8 : 0)+(o.extra? larg(c,FS,o.extra)+7 : 0)+(cel?16:18)+(o.seta?12:0); return {w, h:cel?22:24} }
+function pinta(c, T, o, cel, hv){ const {x,y,w,h}=o.cx; c.save(); if(o.lv && !hv) c.globalAlpha=.9; T.madeira(c,x,y,w,h,h/2,hv||o.seta); const by=y+h/2+(cel?4.5:5.2);
+  if(o.modo==='selo'){ cadeado(c,x+8,y+4,C_TRAVA); c.font=FS; c.fillStyle='#F3E7CF'; c.fillText(String(o.lv||''),x+20,y+14.8); c.restore(); return }
+  let xx=x+(cel?8:9); if(o.seta==='e'){ c.font=FS; c.fillStyle=C_OURO; c.fillText('‹',xx,by); xx+=11 }
+  c.font=cel?FTc:FT; c.fillStyle='#FFF6E0'; c.fillText(o.nome,xx,by); xx+=c.measureText(o.nome).width+8;
+  if(o.sub){ c.font=cel?FSc:FS; c.fillStyle=o.cor; c.fillText(o.sub,xx,by-.3); xx+=c.measureText(o.sub).width+7 }
+  if(o.extra){ c.font=FS; c.fillStyle='#E2B24A'; c.fillText(o.extra,xx-1,by-.3); xx+=c.measureText(o.extra).width+7 }
+  if(o.seta==='d'){ c.font=FS; c.fillStyle=C_OURO; c.fillText('›',xx-1,by) } c.restore() }
+/* desvios em ordem de distância: primeiro o lugar certo, depois o mais perto que estiver livre */
+const DESV=(()=>{ const D=[]; for(let i=-9;i<=9;i++) for(let j=-6;j<=6;j++) D.push([j*18, i*8]); return D.sort((a,b)=>(Math.abs(a[0])*.7+Math.abs(a[1]))-(Math.abs(b[0])*.7+Math.abs(b[1]))) })();
+let _pl=[];
+function desenha(c, T){ const cel=estreito(), P=T.P, z=CAM.z, top=44, ocup=[], pos=[]; const g=gaveta(), R= g? g.left : pcW, B=pcH-6;
+  if(R<120){ _pl=[]; return [] }
+  const cobre=r=>{ if(r) ocup.push({x0:r.left-4, x1:r.right+4, y0:r.top-top-4, y1:r.bottom-top+4}) };
+  if(!g) cobre(cx($i('pc4hud'))); cobre(cx($i('pcmini'))); cobre(cx($i('pcghud'))); if(PL.sinal) ocup.push({x0:PL.sinal.x0-3, x1:PL.sinal.x1+3, y0:PL.sinal.y0-3, y1:PL.sinal.y1+3});
+  const livre=(x,y,w,h)=> x>=5 && x+w<=R-5 && y>=4 && y+h<=B && !ocup.some(q=>x-3<q.x1 && x+w+3>q.x0 && y-3<q.y1 && y+h+3>q.y0);
+  const marca=(o,x,y,w,h)=>{ o.cx={x,y,w,h}; ocup.push({x0:x, x1:x+w, y0:y, y1:y+h}); pos.push(o) };
+  const L=lista(T).sort((a,b)=>a.pri-b.pri), bordas=[], hvK=pcHover?.k; let oh=null;
+  for(const o of L){ let x0,x1,ay,ax; o.nome=o.txt;
+    if(o.m){ const [a0,b0]=P(o.m.x,o.m.y+o.m.h*.07), [a1]=P(o.m.x+o.m.w,o.m.y); x0=a0; x1=a1; ay=b0; o.wm=o.m.x+o.m.w/2 }
+    else { const r=T.rects.find(q=>q.k===o.k), [bx0,bs0]=P(o.p.x+o.p.w/2,o.p.y+o.p.h*.9), pred=r&&!r.chao, bx=pred?r.bx:bx0, bs=pred?r.bs:bs0; o.wm=o.p.x+o.p.w/2; x0=pred? r.x : bx-o.p.w*z*.6; x1=pred? r.x+r.w : bx+o.p.w*z*.6; ay=pred? bs-24 : P(0,o.p.y+o.p.h/2)[1]-11;
+      /* base escondida atrás de um prédio da frente: a plaquinha vai para cima do telhado */
+      if(pred){ const w=medida(c,{...o,modo:'cheia'},cel).w, fr=T.rects.filter(q=>q.k!==o.k && !q.chao && q.bs>bs), den=(q,px,py)=>{ const ex=(px-(q.x+q.w/2))/(q.w*.5), ey=(py-(q.y+q.h/2))/(q.h*.5); return ex*ex+ey*ey<=1 };
+        if(fr.some(q=>[bx-w/2+6,bx,bx+w/2-6].filter(px=>den(q,px,ay+11)).length>=2)) ay=Math.max(4, r.y-6) } }
+    const v0=Math.max(0,x0), v1=Math.min(R,x1), some= v1-v0 < Math.min(60,(x1-x0)*.45);
+    if(some){ if(o.imp && cel && !g && o.modo) bordas.push({...o, lado: (x0+x1)/2<R/2?'e':'d', ay}); continue }
+    ax=(v0+v1)/2; const area=v1-v0;
+    const poe=()=>{ const {w,h}=medida(c,o,cel); let x= o.m && !cel && o.modo!=='selo'? Math.max(v0+8, x0+(x1-x0)*.06) : ax-w/2; x=Math.max(6, Math.min(R-w-6, x));
+      const y=Math.max(4, Math.min(B-h, ay+(o.modo==='selo' && o.m? 4 : 0))); for(const [dx,dy] of DESV) if(livre(x+dx,y+dy,w,h)){ marca(o,x+dx,y+dy,w,h); return true } return false };
+    if(o.k===hvK){ oh={o, ax, ay, v0} }
+    if(!o.modo) continue;
+    if(cel || o.m && medida(c,o,cel).w>area*1.04) o.nome=o.curto;
+    if(poe()) continue; if(o.lv){ o.modo='selo'; poe() } else { const s=o.sub; o.sub=''; if(!poe()) o.sub=s } }
+  /* celular: o que importa e está fora da tela ganha uma seta na borda (toque leva a câmera até lá) */
+  const nl={e:0,d:0}; for(const o of bordas){ if(nl[o.lado]>=3) continue; o.nome=o.curto; o.seta=o.lado; o.modo='cheia'; const {w,h}=medida(c,o,cel), x=o.lado==='e'? 5 : R-w-5, y0=Math.max(4,Math.min(B-h,o.ay));
+    for(const dy of [0,-14,14,-28,28,-42,42,-56,56,-70,70,-84,84,98,-98,112,126]) if(livre(x,y0+dy,w,h)){ marca(o,x,y0+dy,w,h); nl[o.lado]++; break } }
+  for(const o of pos) if(o.k!==hvK || o.seta) pinta(c,T,o,cel,false);
+  /* sob o mouse: nome inteiro, situação, estrelas e a tecla escrita por extenso, por cima das outras */
+  if(oh){ const o={...oh.o, modo:'cheia', nome:oh.o.txt}, est=o.n>1? '★'.repeat(o.n-1) : ''; o.extra=[est, !cel&&o.tecla? 'tecla '+o.tecla : ''].filter(Boolean).join('  '); const {w,h}=medida(c,o,cel), q=oh.o.cx, mx=q? q.x+q.w/2 : oh.ax, y=q? q.y : Math.max(4,Math.min(B-h,oh.ay));
+    o.cx={x:Math.max(5,Math.min(R-w-5, q&&o.m&&!cel&&oh.o.modo!=='selo'? q.x : mx-w/2)), y, w, h}; pinta(c,T,o,cel,true); const i=pos.indexOf(oh.o); if(i>=0) pos[i]=o; else pos.push(o) }
+  _pl=pos.map(o=>({k:o.k, x:o.cx.x, y:o.cx.y, w:o.cx.w, h:o.cx.h, txt:o.modo==='selo'? '🔒'+(o.lv||'') : o.nome, sub:o.modo==='selo'?'':o.sub, modo:o.modo, seta:o.seta||null, wm:o.wm}));
+  return _pl.filter(q=>PCPOS[q.k] && !q.seta) }
+const PL = window.pc4Placas = {ligado:guiaOn, desenha, sinal:null, atuais:()=>_pl, lista};
+/* clicar na plaquinha (também das áreas) abre o lugar; na seta da borda, leva a câmera */
+const _alvo = pcAlvoXY;
+pcAlvoXY = function(sx, sy){ if(guiaOn()) for(let i=_pl.length-1;i>=0;i--){ const q=_pl[i], f=estreito()?6:0; if(sx>=q.x-f && sx<=q.x+q.w+f && sy>=q.y-f && sy<=q.y+q.h+f){ if(q.seta) return {k:'>'+q.k, tipo:'borda', wm:q.wm, alvo:q.k};
+      if(q.k.startsWith('a:')){ const d=AREA[q.k.slice(2)]; return {k:q.k, tipo:'area', id:d.id, ...d.mapa} } return {k:q.k, tipo:'lugar', ...PCPOS[q.k]} } }
+  return _alvo.apply(this, arguments) };
+if(window.pcApi) window.pcApi.pcAlvoXY=pcAlvoXY;
+const _clica = pcClica;
+pcClica = function(h){ if(h?.tipo!=='borda') return _clica.apply(this, arguments);
+  const x0=CAM.x, x1=h.wm-pcW/2/CAM.z, t0=performance.now(); const passo=t=>{ const f=Math.max(0,Math.min(1,(t-t0)/280)), e=1-(1-f)*(1-f); CAM.x=x0+(x1-x0)*e; pcLimita(); pcSujo=true; if(f<1) requestAnimationFrame(passo); else pcPulso={k:h.alvo, t0:performance.now()} }; requestAnimationFrame(passo) };
+/* a cena também se refaz quando muda algo que mexe nas plaquinhas (gaveta, coluna, minimapa) */
+if(window.ARTE4?.sig){ const _sig=ARTE4.sig; ARTE4.sig=function(){ let x=''; if(guiaOn()){ const r=e=>{ const q=cx($i(e)); return q? [q.left|0,q.top|0,q.height|0].join() : '' }; x='|'+['pcgaveta','pc4hud','pcmini'].map(r).join(';') } return _sig.apply(this, arguments)+x } }
+
+/* celular: a fazenda começa logo abaixo da barra (antes sobrava névoa em cima) e um pouco maior; arrasta só para os lados, sem sair dela */
+const _limita = pcLimita, _tam = pcTam;
+pcLimita = function(){ if(!(estreito() && guiaOn())) return _limita.apply(this, arguments); const vw=pcW/CAM.z, a=PCBOX.x0-15, b=PCBOX.x1+15; CAM.x= vw>=b-a? (a+b-vw)/2 : Math.max(a, Math.min(b-vw, CAM.x)); CAM.y=PCBOX.y0*PK-12/CAM.z };
+pcTam = function(){ const r=_tam.apply(this, arguments); if(estreito() && guiaOn()){ CAM.z=CAM.zmin=CAM.zmax=(pcH*.68)/((PCBOX.y1-PCBOX.y0)*PK); CAM.x=1000-pcW/2/CAM.z; pcLimita(); pcSujo=true } return r };
+try{ pcTam() }catch(e){}
+window.pc4Visual = {MAX, festa:(t,b)=>celebrate(t,b), traduz, posiciona, bomba, barra, titulo, fila:()=>fila.map(f=>f[0]), filaC:()=>filaC.slice(), limpa:()=>{ fila.length=0; filaC.length=0; visiveis().forEach(d=>d.remove()); const t=$i('toast'); if(t) t.hidden=true }};
+}
+
+// ---------- [PC · Etapa 13] acertos pequenos: Mercado sem botão repetido e benefício real das regiões ----------
+// (o presente do dia está no 78, a escada da cidade no 77p, o caminhão no 77, o anel no 85p e o mapa no 83p, cada um no seu lugar)
+{
+const guiaOn = () => (window.pc4GuiaOn? window.pc4GuiaOn() : (!navigator.webdriver || window.PC4_GUIA===true));
+/* "Vender 10" só aparece quando dá para vender mais de 10: com 10 ou menos, "Vender N" já é a mesma coisa */
+const _vMercA = vMercado;
+vMercado = function(){ const h=_vMercA.apply(this, arguments); if(!guiaOn()) return h;
+  return h.replace(/<button class="alt" data-sellb="(\w+)" data-n="10"[^>]*>Vender 10<\/button>(<button data-sellb="\1" data-n="999999"[^>]*>Vender (\d*)<\/button>)/g, (m, b, tudo, n)=> (+n||0)>10? m : tudo) };
+/* "+4 canteiros" é do celular. Aqui a região abre uma ÁREA de plantio (70_areas: openRegion) com lim0 parcelas para abrir; a Vila aumenta a
+   Lavoura do Alto (04p: cresce) e o Pasto abre o pasto do gado. Texto tirado da própria tabela AREAS, para nunca prometer outra coisa. */
+for(const r of REGIONS){ const d=AREAS.find(a=>a.reg===r.k), cr=AREAS.find(a=>a.cresce===r.k), tx=[];
+  if(r.k==='sitio'){ const h=AREAS.find(a=>a.id==='horta'); r.gets=r.gets.map(g=>/canteiros/.test(g)? `${h.n}: até ${h.lim0} parcelas` : g); continue }
+  r.gets=r.gets.filter(g=>!/canteiro/.test(g));
+  if(d) tx.push(d.tipo==='pasto'? `Área nova: ${d.n}, para o gado` : `Área nova: ${d.n}, com ${d.lim0} parcelas para abrir (dá para ampliar)`);
+  if(cr) tx.push(`${cr.n} cresce de ${cr.lim0} para ${cr.np} parcelas`);
+  r.gets.push(...tx) }
 }
 
 }
