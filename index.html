@@ -9840,7 +9840,7 @@ vMercado = function(){ let h=_vMerc.apply(this, arguments); if(!guiaOn()) return
   h=h.replace(/\(((?:(?:frota|aluguel): [^()+]+?)(?: \+ (?:frota|aluguel): [^()+]+?)*)\)/g, (m,lista)=>{ const P=lista.split(' + ').map(x=>x.split(': ')), fr=P.filter(x=>x[0]==='frota').map(x=>x[1]), al=P.filter(x=>x[0]==='aluguel').map(x=>x[1]);
     return '('+[fr.length?'da sua frota: '+fr.join(', '):'', al.length?'de aluguel: '+al.join(', '):''].filter(Boolean).join(' · ')+')' });
   const tot=vendiveis().reduce((a,x)=>a+x.q,0);
-  return `<div class="pcg-vtudo"><button class="pc4verde" data-pcvtudo="1" ${tot?'':'disabled'}>Vender tudo (${fmt(tot)})</button><small>${tot? (x=>x? `${fmt(x.n)} de ${esc(C[x.k].n.toLowerCase())} para ${esc(BUY[x.b].n)} (conta para o nível)${x.n<tot? ', o resto para quem paga mais' : ''}` : 'cada produto vai para quem paga mais')(window.pc4Marcos?.paraNovo(vendaliq)) : 'o silo está vazio: colha primeiro'}</small></div>` + h };
+  return `<div class="pcg-vtudo"><button class="pc4verde" data-pcvtudo="1" ${tot?'':'disabled'}>Vender tudo (${fmt(tot)})</button><small>${tot? (x=>x? `${fmt(x.n)} de ${esc(C[x.k].n.toLowerCase())} para ${esc(BUY[x.b].n)} (conta para o nível${x.g<=0? '; o frete come o lucro desta vez' : ''})${x.n<tot? ', o resto para quem paga mais' : ''}` : 'cada produto vai para quem paga mais')(window.pc4Marcos?.paraNovo(vendaliq)) : 'o silo está vazio: colha primeiro'}</small></div>` + h };
 document.body.addEventListener('click', e=>{ if(e.target.closest('[data-pcvtudo]')){ vendeTudo() } });
 /* o passo 4 do tutorial também aceita o Vender tudo */
 try{ const P=window.pc4Guia?.PASSOS; if(P?.[4]) P[4].alvo='[data-pcvtudo]:not(:disabled), '+P[4].alvo }catch(e){}
@@ -9891,7 +9891,7 @@ setInterval(()=>{ if(!S || !guiaOn()) return; classes(); if(window.PC_SEM_TELA) 
 PC4.on('nivel', classes);
 PC4.on('abriuLugar', ()=>{ if(S && guiaOn()) classes() });   /* [Etapa 13] na hora: antes esperava até 0,5 s e o painel pulava */
 setTimeout(classes, 0);
-window.pc4Novato = {vendeTudo, vendiveis, classes, limita, proxHtml, unl:()=>(typeof UNL==='object'? UNL : {})};
+window.pc4Novato = {vendaliq, vendeTudo, vendiveis, classes, limita, proxHtml, unl:()=>(typeof UNL==='object'? UNL : {})};
 }
 
 // ---------- [PC · Etapa 13] o que falta para o próximo nível, sempre à vista ----------
@@ -9939,11 +9939,11 @@ function passoCompr(it){ const M=S.marco, cam=aCaminho(), nc=Object.keys(cam), n
   if(r) return regiaoPasso(r, 'traz um comprador novo');
   return {t:'Venda para outro comprador', s:`${it.v} de ${it.n} neste nível`, vai:'vila_mercado|0'} }
 /* "Vender tudo" separa uma parte para o comprador que falta no nível (senão vai tudo, sempre, para o mesmo que paga mais).
-   Só se a venda não der prejuízo; devolve {b, k, n} ou null */
+   Com pouca mercadoria o frete pode comer o lucro: aceita perder até R$ 20 (uma vez por nível, avisado no botão); mais que isso, não vende. Devolve {b, k, n, g} ou null */
 function paraNovo(liq){ if(!on()) return null; const i=itens().find(i=>i.k==='compr' && !i.ok); if(!i) return null; const cam=aCaminho(); let m=null;
   for(const b of compradores()){ if(S.marco.comp[b.id] || cam[b.id] || S.mk.mad[b.id]>S.t) continue;
     for(const [k,q] of Object.entries(S.silo||{})){ if(!(q>0) || !C[k] || C[k].gado || (b.wants && !b.wants.includes(k))) continue;
-      const mx=Math.min(q, S.mk.cap[b.id]||0); for(const n of new Set([mx, Math.ceil(mx/2), Math.min(mx,5)])){ if(n<1) continue; const g=liq(b.id,k,n)*n; if(g>0 && (!m || g>m.g)) m={b:b.id, k, n, g} } } }
+      const mx=Math.min(q, S.mk.cap[b.id]||0); for(const n of new Set([mx, Math.ceil(mx/2), Math.min(mx,5)])){ if(n<1) continue; const g=liq(b.id,k,n)*n; if(g>(S.cash>=100? -20 : 0) && (!m || g>m.g)) m={b:b.id, k, n, g} } } }
   return m }
 /* cultura que mais rende por parcela na Horta agora (cotação de hoje menos a semente) */
 const rendeParc = k => { const c=C[k]; return ((c.y[0]+c.y[1])/2)*quote(k)-c.seed };
